@@ -21,6 +21,18 @@
     color: #4A3C31; /* 溫暖栗墨色 Warm Kuriiro */
     line-height: 1.6;
   }
+
+  /* Keep numeric inputs cleanly centered without browser spin-button offset */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
 }
 
 /* Touch-friendly Kawaii Range Slider for mobile thumbs */

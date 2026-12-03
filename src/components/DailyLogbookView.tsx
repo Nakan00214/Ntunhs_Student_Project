@@ -298,43 +298,43 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
       </div>
 
       {/* Sub-Navigation Pills (Segmented Bar) */}
-      <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-[#EADFC9] shadow-2xs">
+      <div className="grid grid-cols-3 gap-1 sm:gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-[#EADFC9] shadow-2xs">
         <button
           type="button"
           onClick={() => setSubTab('record')}
-          className={`min-h-[46px] px-2 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`min-h-[44px] px-1.5 sm:px-2 text-xs sm:text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
             subTab === 'record'
               ? 'bg-[#7BA23F] text-white shadow-2xs'
               : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
           }`}
         >
-          <PenLine className="w-4 h-4 shrink-0" />
+          <PenLine className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           <span>今日打卡</span>
         </button>
 
         <button
           type="button"
           onClick={() => setSubTab('history')}
-          className={`min-h-[46px] px-2 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`min-h-[44px] px-1.5 sm:px-2 text-xs sm:text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
             subTab === 'history'
               ? 'bg-[#7BA23F] text-white shadow-2xs'
               : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
           }`}
         >
-          <TrendingUp className="w-4 h-4 shrink-0" />
+          <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           <span>趨勢本本</span>
         </button>
 
         <button
           type="button"
           onClick={() => setSubTab('rewards')}
-          className={`min-h-[46px] px-2 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+          className={`min-h-[44px] px-1.5 sm:px-2 text-xs sm:text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
             subTab === 'rewards'
               ? 'bg-[#7BA23F] text-white shadow-2xs'
               : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
           }`}
         >
-          <Award className="w-4 h-4 shrink-0" />
+          <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           <span>集章徽章</span>
         </button>
       </div>
@@ -344,11 +344,11 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
         <div className="space-y-5">
           <form
             onSubmit={handleSubmit}
-            className="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#EADFC9] shadow-sm techo-paper space-y-6"
+            className="bg-white rounded-3xl p-4 sm:p-7 border-2 border-[#EADFC9] shadow-sm techo-paper space-y-5 sm:space-y-6"
           >
             {/* Step 1: Measurement Slot */}
             <div>
-              <div className="flex items-baseline justify-between gap-2 mb-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
                 <label className="text-sm sm:text-base font-black text-[#3E3228]">
                   1. 這次是什麼時候量的？
                 </label>
@@ -357,7 +357,7 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {(Object.keys(SLOT_LABELS) as MeasurementSlot[]).map((key) => {
+                {(Object.keys(SLOT_LABELS) as MeasurementSlot[]).map((key, idx) => {
                   const info = SLOT_LABELS[key];
                   const active = slot === key;
                   return (
@@ -365,7 +365,9 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                       key={key}
                       type="button"
                       onClick={() => setSlot(key)}
-                      className={`min-h-[48px] px-3 py-2 rounded-2xl border-2 text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                      className={`min-h-[46px] px-2.5 sm:px-3 py-2 rounded-2xl border-2 text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                        idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                      } ${
                         active
                           ? 'bg-[#7BA23F] text-white border-[#688D32] shadow-2xs'
                           : 'bg-[#FAF5EE] text-[#5D4E37] border-[#EBE4D8] hover:bg-[#F3EFE6]'
@@ -383,22 +385,25 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
             </div>
 
             {/* Step 2: Glucose Input Section */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF5EE] border-2 border-[#EBE4D8] space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <label className="flex items-center gap-2.5 cursor-pointer min-h-[40px]">
+            <div className="p-3.5 sm:p-5 rounded-2xl bg-[#FAF5EE] border-2 border-[#EBE4D8] space-y-3 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+                <label className="flex items-center gap-2 cursor-pointer min-h-[36px] min-w-0">
                   <input
                     type="checkbox"
                     checked={recordGlucose}
                     onChange={(e) => setRecordGlucose(e.target.checked)}
-                    className="w-5 h-5 accent-[#7BA23F] rounded"
+                    className="w-5 h-5 accent-[#7BA23F] rounded shrink-0"
                   />
-                  <span className="text-base font-black text-[#3E3228]">
-                    🍬 記錄血糖 (mg/dL)
+                  <span className="text-sm sm:text-base font-black text-[#3E3228] leading-snug">
+                    🍬 記錄血糖{' '}
+                    <span className="text-xs sm:text-sm font-bold text-[#7D6B58] whitespace-nowrap">
+                      (mg/dL)
+                    </span>
                   </span>
                 </label>
                 {recordGlucose && (
                   <span
-                    className={`text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg ${
+                    className={`text-xs sm:text-sm font-black px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 ${
                       liveGlucoseEval.level === 'danger'
                         ? 'bg-[#FDE8E9] text-[#B84A66]'
                         : liveGlucoseEval.level === 'warning'
@@ -413,11 +418,11 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
 
               {recordGlucose && (
                 <>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="grid grid-cols-[38px_38px_minmax(0,1fr)_38px_38px] sm:flex sm:items-center sm:justify-between items-center gap-1.5 sm:gap-2 w-full">
                     <button
                       type="button"
                       onClick={() => setGlucoseVal((v) => Math.max(40, v - 5))}
-                      className="min-w-[44px] min-h-[44px] px-2 rounded-xl bg-white border-2 border-[#E8DFC8] text-sm font-black text-[#5D4E37] active:scale-95"
+                      className="h-11 sm:min-w-[44px] sm:px-2.5 rounded-xl bg-white border-2 border-[#E8DFC8] text-xs sm:text-sm font-black text-[#5D4E37] active:scale-95 flex items-center justify-center shrink-0"
                     >
                       -5
                     </button>
@@ -425,7 +430,7 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                       type="button"
                       aria-label="減少血糖 1"
                       onClick={() => setGlucoseVal((v) => Math.max(40, v - 1))}
-                      className="min-w-[44px] min-h-[44px] rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                      className="h-11 sm:min-w-[44px] rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center shrink-0"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -438,21 +443,21 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                       max={600}
                       value={glucoseVal}
                       onChange={(e) => setGlucoseVal(Number(e.target.value) || 0)}
-                      className="w-24 sm:w-28 min-h-[48px] text-center font-mono tabular-nums text-2xl sm:text-3xl font-black text-[#3E3228] bg-white border-2 border-[#DFD3BC] rounded-2xl focus:outline-none focus:border-[#7BA23F]"
+                      className="w-full min-w-0 sm:w-28 h-12 px-1 text-center font-mono tabular-nums text-xl sm:text-3xl font-black text-[#3E3228] bg-white border-2 border-[#DFD3BC] rounded-2xl focus:outline-none focus:border-[#7BA23F]"
                     />
 
                     <button
                       type="button"
                       aria-label="增加血糖 1"
                       onClick={() => setGlucoseVal((v) => Math.min(600, v + 1))}
-                      className="min-w-[44px] min-h-[44px] rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                      className="h-11 sm:min-w-[44px] rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center shrink-0"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setGlucoseVal((v) => Math.min(600, v + 5))}
-                      className="min-w-[44px] min-h-[44px] px-2 rounded-xl bg-white border-2 border-[#E8DFC8] text-sm font-black text-[#5D4E37] active:scale-95"
+                      className="h-11 sm:min-w-[44px] sm:px-2.5 rounded-xl bg-white border-2 border-[#E8DFC8] text-xs sm:text-sm font-black text-[#5D4E37] active:scale-95 flex items-center justify-center shrink-0"
                     >
                       +5
                     </button>
@@ -465,22 +470,25 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
             </div>
 
             {/* Step 3: Blood Pressure Input Section */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF5EE] border-2 border-[#EBE4D8] space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <label className="flex items-center gap-2.5 cursor-pointer min-h-[40px]">
+            <div className="p-3.5 sm:p-5 rounded-2xl bg-[#FAF5EE] border-2 border-[#EBE4D8] space-y-3 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+                <label className="flex items-center gap-2 cursor-pointer min-h-[36px] min-w-0">
                   <input
                     type="checkbox"
                     checked={recordBP}
                     onChange={(e) => setRecordBP(e.target.checked)}
-                    className="w-5 h-5 accent-[#7BA23F] rounded"
+                    className="w-5 h-5 accent-[#7BA23F] rounded shrink-0"
                   />
-                  <span className="text-base font-black text-[#3E3228]">
-                    🚰 記錄血壓與脈搏 (mmHg)
+                  <span className="text-sm sm:text-base font-black text-[#3E3228] leading-snug">
+                    🚰 記錄血壓與脈搏{' '}
+                    <span className="text-xs sm:text-sm font-bold text-[#7D6B58] whitespace-nowrap">
+                      (mmHg)
+                    </span>
                   </span>
                 </label>
                 {recordBP && (
                   <span
-                    className={`text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg ${
+                    className={`text-xs sm:text-sm font-black px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 ${
                       liveBPEval.level === 'danger'
                         ? 'bg-[#FDE8E9] text-[#B84A66]'
                         : liveBPEval.level === 'warning'
@@ -495,13 +503,18 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
 
               {recordBP && (
                 <>
-                  <div className="grid grid-cols-3 gap-2.5">
-                    <div className="bg-white p-2.5 rounded-2xl border border-[#E8DFC8] text-center">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                    <div className="bg-white p-2 sm:p-2.5 rounded-2xl border border-[#E8DFC8] text-center min-w-0">
                       <label
                         htmlFor="log-sbp"
-                        className="text-xs sm:text-sm font-bold text-[#6B5A4B] block mb-1"
+                        className="block mb-1.5 leading-tight"
                       >
-                        收縮壓 (高)
+                        <span className="text-xs sm:text-sm font-black text-[#3E3228] block whitespace-nowrap">
+                          收縮壓
+                        </span>
+                        <span className="text-[11px] font-bold text-[#8A7968] block whitespace-nowrap">
+                          高壓
+                        </span>
                       </label>
                       <input
                         id="log-sbp"
@@ -511,16 +524,21 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                         max={250}
                         value={sbpVal}
                         onChange={(e) => setSbpVal(Number(e.target.value) || 0)}
-                        className="w-full min-h-[44px] text-center font-mono tabular-nums text-xl sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
+                        className="w-full min-w-0 min-h-[44px] px-1 text-center font-mono tabular-nums text-lg sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
                       />
                     </div>
 
-                    <div className="bg-white p-2.5 rounded-2xl border border-[#E8DFC8] text-center">
+                    <div className="bg-white p-2 sm:p-2.5 rounded-2xl border border-[#E8DFC8] text-center min-w-0">
                       <label
                         htmlFor="log-dbp"
-                        className="text-xs sm:text-sm font-bold text-[#6B5A4B] block mb-1"
+                        className="block mb-1.5 leading-tight"
                       >
-                        舒張壓 (低)
+                        <span className="text-xs sm:text-sm font-black text-[#3E3228] block whitespace-nowrap">
+                          舒張壓
+                        </span>
+                        <span className="text-[11px] font-bold text-[#8A7968] block whitespace-nowrap">
+                          低壓
+                        </span>
                       </label>
                       <input
                         id="log-dbp"
@@ -530,16 +548,21 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                         max={160}
                         value={dbpVal}
                         onChange={(e) => setDbpVal(Number(e.target.value) || 0)}
-                        className="w-full min-h-[44px] text-center font-mono tabular-nums text-xl sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
+                        className="w-full min-w-0 min-h-[44px] px-1 text-center font-mono tabular-nums text-lg sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
                       />
                     </div>
 
-                    <div className="bg-white p-2.5 rounded-2xl border border-[#E8DFC8] text-center">
+                    <div className="bg-white p-2 sm:p-2.5 rounded-2xl border border-[#E8DFC8] text-center min-w-0">
                       <label
                         htmlFor="log-pulse"
-                        className="text-xs sm:text-sm font-bold text-[#6B5A4B] block mb-1"
+                        className="block mb-1.5 leading-tight"
                       >
-                        脈搏 (下/分)
+                        <span className="text-xs sm:text-sm font-black text-[#3E3228] block whitespace-nowrap">
+                          脈搏
+                        </span>
+                        <span className="text-[11px] font-bold text-[#8A7968] block whitespace-nowrap">
+                          次/分
+                        </span>
                       </label>
                       <input
                         id="log-pulse"
@@ -549,7 +572,7 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                         max={200}
                         value={pulseVal}
                         onChange={(e) => setPulseVal(Number(e.target.value) || 0)}
-                        className="w-full min-h-[44px] text-center font-mono tabular-nums text-xl sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
+                        className="w-full min-w-0 min-h-[44px] px-1 text-center font-mono tabular-nums text-lg sm:text-2xl font-black text-[#3E3228] bg-[#FAF5EE] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7BA23F]"
                       />
                     </div>
                   </div>
