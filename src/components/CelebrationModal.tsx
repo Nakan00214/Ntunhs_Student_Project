@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BadgeDefinition, DailyLogEntry } from '../types/logbook';
-import { TOTAL_ENCOURAGEMENT_COUNT } from '../constants/encouragements';
 import { SLOT_LABELS, evaluateBPStatus, evaluateGlucoseStatus } from '../utils/logbookUtils';
 import { ChibiMascot, MascotType } from './ChibiMascot';
 import { Sparkles, X, Award, RefreshCw, AlertCircle } from 'lucide-react';
@@ -11,10 +10,10 @@ interface CelebrationModalProps {
   entry: DailyLogEntry | null;
   mascot: MascotType;
   currentStreak: number;
-  seenCount: number;
   newlyUnlockedBadges: BadgeDefinition[];
   recentTrendText?: string;
   onSaveAiMessage: (entryId: string, aiMessage: string) => void;
+  onViewLogbook?: () => void;
   onClose: () => void;
 }
 
@@ -33,10 +32,10 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
   entry,
   mascot,
   currentStreak,
-  seenCount,
   newlyUnlockedBadges,
   recentTrendText,
   onSaveAiMessage,
+  onViewLogbook,
   onClose,
 }) => {
   const [aiLoading, setAiLoading] = useState(false);
@@ -250,7 +249,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
               )}
             </div>
 
-            {/* 540+ Non-Repeating Encouragement Quote */}
+            {/* Encouragement Quote */}
             <motion.div
               initial={{ y: 10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -262,29 +261,25 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                 size={88}
                 comment={entry.encouragementText}
               />
-              <div className="text-right text-xs font-mono font-bold text-[#8A7968] mt-1 pr-1">
-                暖心語錄 #{entry.encouragementId} · 已收集 {seenCount} /{' '}
-                {TOTAL_ENCOURAGEMENT_COUNT} 句不重複
-              </div>
             </motion.div>
 
-            {/* Gemini AI Real-time Personalized Encouragement Section */}
+            {/* Personalized AI Encouragement Section */}
             <div className="mt-4 pt-4 border-t-2 border-[#FAF5EE]">
               {!aiText && !aiLoading && (
                 <button
                   type="button"
                   onClick={handleRequestAiCheer}
-                  className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#FFF6EB] hover:bg-[#FCECD8] border-2 border-[#F6D3AC] text-[#A85F18] text-sm font-black transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#FFF6EB] hover:bg-[#FCECD8] border-2 border-[#F6D3AC] text-[#A85F18] text-sm font-black transition-all active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
-                  <span>✨ 讓柴犬 AI 小醫師針對這次數值寫專屬鼓勵</span>
+                  <span>✨ 寫一段針對這次數值的專屬鼓勵</span>
                 </button>
               )}
 
               {aiLoading && (
                 <div className="p-4 rounded-2xl bg-[#FFF8EE] border-2 border-[#EADEC9] flex items-center justify-center gap-2.5 text-sm font-bold text-[#8A6234]">
                   <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
-                  <span>柴犬小醫師正在看著你的數字手寫卡片中…</span>
+                  <span>柴犬小醫師正在手寫卡片中…</span>
                 </div>
               )}
 
@@ -313,7 +308,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-black text-[#4B682E] flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>柴犬 AI 小醫師專屬手寫卡</span>
+                      <span>柴犬小醫師專屬手寫卡</span>
                     </span>
                     <button
                       type="button"
@@ -331,14 +326,29 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
               )}
             </div>
 
-            {/* Done Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full min-h-[48px] mt-5 px-5 py-3 text-base font-black text-white bg-[#7BA23F] hover:bg-[#688D32] active:scale-[0.98] rounded-2xl transition-all shadow-xs"
-            >
-              收進手帳本裡 📒
-            </button>
+            {/* Footer Actions */}
+            <div className="mt-5 flex flex-col sm:flex-row gap-2">
+              {onViewLogbook && (
+                <button
+                  type="button"
+                  onClick={onViewLogbook}
+                  className="w-full min-h-[48px] px-5 py-3 text-base font-black text-white bg-[#7BA23F] hover:bg-[#688D32] active:scale-[0.98] rounded-2xl transition-all shadow-xs"
+                >
+                  查看我的紀錄本 📒
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className={`w-full min-h-[48px] px-5 py-3 text-base font-black rounded-2xl transition-all active:scale-[0.98] ${
+                  onViewLogbook
+                    ? 'text-[#5D4E37] bg-[#FAF5EE] hover:bg-[#F2ECE0] border-2 border-[#EADFC9]'
+                    : 'text-white bg-[#7BA23F] hover:bg-[#688D32] shadow-xs'
+                }`}
+              >
+                {onViewLogbook ? '繼續記錄' : '收進手帳本裡 📒'}
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       )}

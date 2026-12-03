@@ -14,7 +14,6 @@ import {
   formatLocalDate,
   formatLocalTime,
 } from '../utils/logbookUtils';
-import { TOTAL_ENCOURAGEMENT_COUNT } from '../constants/encouragements';
 import {
   Plus,
   Minus,
@@ -29,12 +28,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
+  BookOpen,
 } from 'lucide-react';
+
+export type LogbookSubTab = 'record' | 'history' | 'rewards';
 
 interface DailyLogbookViewProps {
   logs: DailyLogEntry[];
   stats: LogbookStats;
-  seenEncouragementCount: number;
+  subTab?: LogbookSubTab;
+  onChangeSubTab?: (tab: LogbookSubTab) => void;
   onAddLog: (input: {
     slot: MeasurementSlot;
     glucose?: number;
@@ -51,12 +54,11 @@ interface DailyLogbookViewProps {
   onOpenEncouragementCard: (entry: DailyLogEntry) => void;
 }
 
-type SubTab = 'record' | 'history' | 'rewards';
-
 export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
   logs,
   stats,
-  seenEncouragementCount,
+  subTab: controlledSubTab,
+  onChangeSubTab,
   onAddLog,
   onDeleteLog,
   onLoadSampleSixDays,
@@ -64,7 +66,12 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
   onPrintLogbook,
   onOpenEncouragementCard,
 }) => {
-  const [subTab, setSubTab] = useState<SubTab>('record');
+  const [internalSubTab, setInternalSubTab] = useState<LogbookSubTab>('record');
+  const subTab = controlledSubTab ?? internalSubTab;
+  const setSubTab = (tab: LogbookSubTab) => {
+    setInternalSubTab(tab);
+    onChangeSubTab?.(tab);
+  };
 
   // Record form state
   const [slot, setSlot] = useState<MeasurementSlot>('fasting');
@@ -321,8 +328,8 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
           }`}
         >
-          <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          <span>趨勢本本</span>
+          <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          <span>紀錄本{logs.length > 0 ? ` (${logs.length})` : ''}</span>
         </button>
 
         <button
@@ -633,51 +640,146 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
             </button>
           </form>
 
-          {/* Recent 3 Logs Preview */}
-          {sortedLogs.length > 0 && (
-            <div className="bg-white rounded-3xl p-5 border-2 border-[#EADFC9] shadow-xs techo-paper space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-black text-[#3E3228]">
-                  📖 最近紀錄（點卡片重溫暖心鼓勵）
-                </h3>
+          {/* Live Paper-Style Saved Records Booklet (always visible right below form) */}
+          <div className="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#EADFC9] shadow-xs techo-paper space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-black text-[#3E3228]">
+                📒 我的血糖血壓紀錄本
+                {sortedLogs.length > 0 && (
+                  <span className="ml-1.5 text-xs font-mono font-bold text-[#4B682E] bg-[#E2EAC8] px-2 py-0.5 rounded-full">
+                    {sortedLogs.length} 筆
+                  </span>
+                )}
+              </h3>
+              {sortedLogs.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSubTab('history')}
-                  className="text-xs sm:text-sm font-black text-[#5A7A3A] underline underline-offset-4"
+                  className="text-xs sm:text-sm font-black text-[#5A7A3A] underline underline-offset-4 flex items-center gap-1"
                 >
-                  查看全部 ({sortedLogs.length})
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>趨勢與全部紀錄</span>
+                </button>
+              )}
+            </div>
+
+            {sortedLogs.length === 0 ? (
+              <div className="p-4 rounded-2xl bg-[#FAF5EE] border border-dashed border-[#DFD3BC] text-center space-y-2.5">
+                <p className="text-xs sm:text-sm text-[#7D6B58]">
+                  還沒有紀錄喔！填好上方數值並按下「蓋上今日印章」，紀錄就會立刻寫進這本手帳裡。
+                </p>
+                <button
+                  type="button"
+                  onClick={onLoadSampleSixDays}
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#FFF6EB] hover:bg-[#FCECD8] border border-[#F6D3AC] text-xs font-black text-[#A85F18]"
+                >
+                  ✨ 先載入 6 天範例看看效果
                 </button>
               </div>
+            ) : (
               <div className="space-y-2.5">
-                {sortedLogs.slice(0, 3).map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onOpenEncouragementCard(item)}
-                    className="w-full text-left p-3.5 rounded-2xl bg-[#FAF5EE] hover:bg-[#F3EFE6] border border-[#EBE4D8] transition-colors flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <div>
-                      <div className="text-xs sm:text-sm font-bold text-[#6B5A4B]">
-                        {item.dateStr} {item.timeStr} · {SLOT_LABELS[item.slot].emoji}{' '}
-                        {SLOT_LABELS[item.slot].short}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-3 mt-1 font-mono tabular-nums text-base font-black text-[#3E3228]">
-                        {item.glucose !== undefined && <span>🍬 {item.glucose} mg/dL</span>}
-                        {item.systolicBP !== undefined && item.diastolicBP !== undefined && (
-                          <span>
-                            🚰 {item.systolicBP}/{item.diastolicBP} mmHg
+                {sortedLogs.slice(0, 5).map((item) => {
+                  const gEval =
+                    item.glucose !== undefined
+                      ? evaluateGlucoseStatus(item.glucose, item.slot)
+                      : null;
+                  const bEval =
+                    item.systolicBP !== undefined && item.diastolicBP !== undefined
+                      ? evaluateBPStatus(item.systolicBP, item.diastolicBP)
+                      : null;
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="p-3.5 rounded-2xl bg-[#FAF5EE] border border-[#EBE4D8] space-y-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-xs sm:text-sm font-bold text-[#6B5A4B]">
+                          <span className="font-mono">{item.dateStr}</span> {item.timeStr} ·{' '}
+                          <span className="text-[#3E3228]">
+                            {SLOT_LABELS[item.slot].emoji} {SLOT_LABELS[item.slot].short}
                           </span>
-                        )}
+                        </div>
+                        <button
+                          type="button"
+                          aria-label="刪除此筆紀錄"
+                          onClick={() => onDeleteLog(item.id)}
+                          className="min-w-[32px] min-h-[32px] -mt-1 -mr-1 rounded-lg text-[#A89885] hover:text-[#B84A66] hover:bg-white flex items-center justify-center shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {item.glucose !== undefined && gEval && (
+                          <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-[#EBE4D8]">
+                            <span className="text-xs font-bold text-[#6B5A4B]">🍬 血糖</span>
+                            <span className="font-mono tabular-nums text-base font-black text-[#3E3228]">
+                              {item.glucose}
+                            </span>
+                            <span
+                              className={`text-[11px] font-black px-1.5 py-0.5 rounded-md whitespace-nowrap ${
+                                gEval.level === 'danger'
+                                  ? 'bg-[#FDE8E9] text-[#B84A66]'
+                                  : gEval.level === 'warning'
+                                  ? 'bg-[#FFF3D2] text-[#A85F18]'
+                                  : 'bg-[#E2EAC8] text-[#4B682E]'
+                              }`}
+                            >
+                              {gEval.label}
+                            </span>
+                          </div>
+                        )}
+
+                        {item.systolicBP !== undefined &&
+                          item.diastolicBP !== undefined &&
+                          bEval && (
+                            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-[#EBE4D8]">
+                              <span className="text-xs font-bold text-[#6B5A4B]">🚰 血壓</span>
+                              <span className="font-mono tabular-nums text-base font-black text-[#3E3228]">
+                                {item.systolicBP}/{item.diastolicBP}
+                              </span>
+                              {item.pulse !== undefined && (
+                                <span className="text-xs font-mono text-[#7D6B58]">
+                                  ♥{item.pulse}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                      </div>
+
+                      {(item.tags.length > 0 || item.note) && (
+                        <div className="text-xs text-[#5D4E37]">
+                          {[...item.tags, item.note].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onOpenEncouragementCard(item)}
+                        className="w-full text-left pt-1.5 border-t border-[#EBE4D8] text-xs text-[#4B682E] font-medium flex items-center justify-between gap-2"
+                      >
+                        <span className="truncate">
+                          💬 {item.aiEncouragement || item.encouragementText}
+                        </span>
+                        <span className="shrink-0 font-bold underline">重溫鼓勵</span>
+                      </button>
                     </div>
-                    <span className="text-xs font-bold text-[#4B682E]">
-                      語錄 #{item.encouragementId} ›
-                    </span>
+                  );
+                })}
+
+                {sortedLogs.length > 5 && (
+                  <button
+                    type="button"
+                    onClick={() => setSubTab('history')}
+                    className="w-full min-h-[42px] rounded-xl bg-[#FAF5EE] hover:bg-[#F2ECE0] border border-[#EADFC9] text-xs sm:text-sm font-black text-[#4B682E]"
+                  >
+                    展開全部 {sortedLogs.length} 筆紀錄與趨勢圖 ›
                   </button>
-                ))}
+                )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
 
@@ -1128,33 +1230,6 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                   </div>
                 );
               })}
-            </div>
-          </div>
-
-          {/* 540+ Non-Repeating Encouragement Bank Tracker */}
-          <div className="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#EADFC9] shadow-xs techo-paper space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-black text-[#3E3228]">
-                💌 540 句不重複暖心語錄收集冊
-              </h3>
-              <span className="font-mono tabular-nums text-sm font-black text-[#C87624]">
-                {seenEncouragementCount} / {TOTAL_ENCOURAGEMENT_COUNT}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-[#6B5A4B] leading-relaxed">
-              每次儲存血糖或血壓紀錄，系統都會從 <strong>{TOTAL_ENCOURAGEMENT_COUNT} 句</strong>
-              不同情境的台式暖心鼓勵語庫中抽出尚未看過的一句，搭配柴犬 AI 小醫師即時手寫專屬回饋，天天紀錄都有新鮮感！
-            </p>
-            <div className="w-full h-2.5 bg-[#EFE7D8] rounded-full overflow-hidden">
-              <div
-                className="h-full bg-[#E08A9E] rounded-full transition-all"
-                style={{
-                  width: `${Math.min(
-                    100,
-                    (seenEncouragementCount / TOTAL_ENCOURAGEMENT_COUNT) * 100
-                  )}%`,
-                }}
-              />
             </div>
           </div>
         </div>

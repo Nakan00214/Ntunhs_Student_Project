@@ -23,7 +23,7 @@ import {
   getEntryOverallStatus,
 } from './utils/logbookUtils';
 import { TechoHeader, MainSection } from './components/TechoHeader';
-import { DailyLogbookView } from './components/DailyLogbookView';
+import { DailyLogbookView, LogbookSubTab } from './components/DailyLogbookView';
 import { CelebrationModal } from './components/CelebrationModal';
 import { QuizCardDeck } from './components/QuizCardDeck';
 import { TechoResultView } from './components/TechoResultView';
@@ -63,6 +63,7 @@ function loadSeenIds(): number[] {
 export default function App() {
   // Primary default view: Daily Glucose & BP Logbook ('logbook'), preserving Analyzer ('analyzer')
   const [activeSection, setActiveSection] = useState<MainSection>('logbook');
+  const [logbookSubTab, setLogbookSubTab] = useState<LogbookSubTab>('record');
   const [seniorMode, setSeniorMode] = useState(false);
 
   // Daily Logbook state (persisted locally on device)
@@ -327,7 +328,8 @@ export default function App() {
           <DailyLogbookView
             logs={logs}
             stats={logbookStats}
-            seenEncouragementCount={seenIds.length}
+            subTab={logbookSubTab}
+            onChangeSubTab={setLogbookSubTab}
             onAddLog={handleAddLog}
             onDeleteLog={handleDeleteLog}
             onLoadSampleSixDays={handleLoadSampleSixDays}
@@ -426,16 +428,21 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Celebration Modal with Stamp Animation, 540+ Quotes & Gemini AI Cheer */}
+      {/* Celebration Modal with Stamp Animation & Personalized Cheer */}
       <CelebrationModal
         isOpen={celebrationState.isOpen}
         entry={celebrationState.entry}
         mascot={celebrationState.mascot}
         currentStreak={logbookStats.currentStreak}
-        seenCount={seenIds.length}
         newlyUnlockedBadges={celebrationState.newlyUnlockedBadges}
         recentTrendText={recentTrendText}
         onSaveAiMessage={handleSaveAiMessage}
+        onViewLogbook={() => {
+          setCelebrationState((prev) => ({ ...prev, isOpen: false }));
+          setActiveSection('logbook');
+          setLogbookSubTab('history');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onClose={() => setCelebrationState((prev) => ({ ...prev, isOpen: false }))}
       />
 
