@@ -97,22 +97,25 @@ export const OfficialHpaSection: React.FC = () => {
         <div className="flex items-center gap-2 mb-2">
           <ShieldCheck className="w-4 h-4 text-teal-700" />
           <h3 className="text-xs font-bold text-teal-900">
-            衛福部「成人預防保健服務」公費免費健康檢查資格
+            衛福部「成人預防保健服務」公費免費健康檢查資格（2025 年新制）
           </h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-teal-950 mb-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-teal-950 mb-2">
+          <div className="bg-white/80 p-2 rounded border border-teal-100">
+            <strong>30 ~ 39 歲民眾：</strong> 每 5 年提供一次免費健檢（2025 新制）。
+          </div>
           <div className="bg-white/80 p-2 rounded border border-teal-100">
             <strong>40 ~ 64 歲民眾：</strong> 每 3 年提供一次免費健檢。
           </div>
           <div className="bg-white/80 p-2 rounded border border-teal-100">
-            <strong>65 歲以上長者：</strong> 每年提供一次免費健檢。
+            <strong>65 歲以上長者 / 55 歲以上原住民：</strong> 每年提供一次免費健檢。
           </div>
           <div className="bg-white/80 p-2 rounded border border-teal-100">
-            <strong>55 歲以上原住民：</strong> 每年提供一次免費健檢。
+            <strong>35 歲以上小兒麻痺患者：</strong> 每年提供一次免費健檢。
           </div>
         </div>
         <p className="text-[11px] text-teal-800">
-          公費檢查項目已全額給付：身高、體重、腰圍、血壓、空腹血糖、總膽固醇、三酸甘油酯、高密度膽固醇（HDL-C）、低密度膽固醇計算值、肝功能（GOT/GPT）及腎功能（肌酸酐、尿蛋白）。
+          {HPA_OFFICIAL_DATA.freeAdultScreening.serviceItems}
         </p>
       </div>
 

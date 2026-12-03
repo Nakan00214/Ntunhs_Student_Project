@@ -128,17 +128,19 @@ export const OfficialHpaModal: React.FC<OfficialHpaModalProps> = ({
         <div className="p-4 rounded-2xl bg-[#E2EAC8]/60 border border-[#C3D899] text-sm text-[#2F451C] space-y-1.5">
           <div className="font-black flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[#4B682E] shrink-0" />
-            <span>衛福部公費免費成人健檢權益：</span>
+            <span>衛福部公費免費成人健檢權益（2025 新制）：</span>
           </div>
-          <div>• 40 至 64 歲民眾：每 3 年 1 次免費健檢。</div>
-          <div>• 65 歲以上長者、55 歲以上原住民：每年 1 次免費健檢。</div>
+          <div>• {HPA_OFFICIAL_DATA.freeAdultScreening.eligibility0}</div>
+          <div>• {HPA_OFFICIAL_DATA.freeAdultScreening.eligibility1}</div>
+          <div>• {HPA_OFFICIAL_DATA.freeAdultScreening.eligibility2}</div>
+          <div>• {HPA_OFFICIAL_DATA.freeAdultScreening.eligibility3}</div>
           <div className="text-xs sm:text-sm text-[#4B682E] pt-1">
-            免費項目涵蓋：身高體重腰圍、血壓、血糖、總膽固醇、TG、HDL、LDL、肝腎功能。
+            {HPA_OFFICIAL_DATA.freeAdultScreening.serviceItems}
           </div>
         </div>
 
         <div className="text-xs text-[#8A7968] pt-2 border-t border-[#F2ECE0] leading-relaxed">
-          文獻出處：衛生福利部國民健康署《代謝症候群防治計畫指導手冊》、2022 台灣高血壓治療指引、國民營養健康調查。
+          文獻出處：衛生福利部國民健康署《代謝症候群防治計畫指導手冊》、2025 成人預防保健服務新制、2022 台灣高血壓治療指引、國民營養健康調查。
         </div>
       </div>
     </div>

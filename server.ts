@@ -9,7 +9,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
 
 app.use(express.json({ limit: '100kb' }));
 
@@ -35,6 +36,15 @@ const SLOT_NAMES: Record<string, string> = {
   bedtime: '睡前',
   other: '隨時',
 };
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'healthvibe-redflag-analyzer',
+    aiConfigured: Boolean(createGeminiClient()),
+    model: GEMINI_MODEL,
+  });
+});
 
 app.post('/api/encourage', async (req: Request, res: Response) => {
   try {
@@ -101,7 +111,7 @@ app.post('/api/encourage', async (req: Request, res: Response) => {
     const prompt = `請針對以下這位台灣使用者的當次量測紀錄，寫一段溫暖、可愛、像日系手帳柴犬小醫師一樣的專屬鼓勵話語：\n${summaryParts.join('\n')}`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
+      model: GEMINI_MODEL,
       contents: prompt,
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
