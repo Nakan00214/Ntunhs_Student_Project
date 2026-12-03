@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Scale root rem smoothly for senior-friendly large text mode */
+  html.senior-text-mode {
+    font-size: 18.5px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FAF5EE; /* 和紙淡米色 Washi ivory */
+    color: #4A3C31; /* 溫暖栗墨色 Warm Kuriiro */
+    line-height: 1.6;
+  }
+}
+
+/* Touch-friendly Kawaii Range Slider for mobile thumbs */
+input[type='range'].kawaii-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input[type='range'].kawaii-slider:focus {
+  outline: none;
+}
+
+input[type='range'].kawaii-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #E9E0CE;
+  border: 1px solid #DFD3BC;
+}
+
+input[type='range'].kawaii-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #7BA23F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(62, 50, 40, 0.22);
+  margin-top: -10px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].kawaii-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  background: #688D32;
+}
+
+input[type='range'].kawaii-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #E9E0CE;
+  border: 1px solid #DFD3BC;
+}
+
+input[type='range'].kawaii-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #7BA23F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(62, 50, 40, 0.22);
+}
+
+/* Japanese Kawaii Washi Paper & Polka Dots */
+.techo-paper {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#F0E5D3 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.washi-tape-matcha {
+  background: rgba(142, 178, 126, 0.55);
+  box-shadow: 0 1px 2px rgba(90, 110, 80, 0.1);
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+.washi-tape-sakura {
+  background: rgba(244, 167, 185, 0.55);
+  box-shadow: 0 1px 2px rgba(180, 100, 120, 0.1);
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+.washi-tape-yamabuki {
+  background: rgba(246, 197, 85, 0.55);
+  box-shadow: 0 1px 2px rgba(180, 140, 50, 0.1);
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+.washi-tape-sora {
+  background: rgba(154, 198, 226, 0.55);
+  box-shadow: 0 1px 2px rgba(80, 130, 160, 0.1);
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+/* Japanese Hanko / Kawaii Stamps */
+.kawaii-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 2.5px;
+  border-style: double;
+  border-radius: 9999px;
+  transform: rotate(-2deg);
+  letter-spacing: 0.06em;
+  font-weight: 900;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+}
+
+/* Cute speech bubble tail */
+.speech-bubble-bottom {
+  position: relative;
+}
+.speech-bubble-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #FFF8EE;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

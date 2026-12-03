@@ -1,0 +1,6 @@
+{
+  "name": "HealthVibe 紅字解析器",
+  "description": "健檢報告白話文解讀與慢性病風險自我評估網，依據衛福部國健署最新指引，即時交叉判讀代謝症候群與三高風險，提供個人化飲食運動處方箋。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
