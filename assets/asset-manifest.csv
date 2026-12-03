@@ -1,0 +1,10 @@
+asset_id,type,filename_or_location,purpose,source,license_status,status,notes
+A001,文件,docs/HealthVibe_個人專題構想說明書.pdf,Gate 1 個人專題構想原始文件,專題自有文件,自有文件,已建立,做為需求與設計追溯依據
+A002,文字,assets/references/clinical-content-notes.md,衛福部國健署指引與醫療邊界說明,依據中華民國衛福部公開衛教指引整理,公開政府衛教資訊轉譯,已建立,正式對外發布前建議經健康管理／護理專業師長複核
+A003,資料,data/mock_cases.json,健檢紅字解析 5 組虛構台灣生活示範案例,專題自擬虛構資料,自有資料,已建立,完全虛構供測試與體驗使用，不可用於真實臨床
+A004,資料,src/constants/hpaGuidelines.ts,國健署代謝症候群、BMI、722 原則、DASH 與 2025 成人健檢門檻常數,依據衛福部國健署 2022–2026 公開指引,公開標準數值,已建立,與 assets/references/clinical-content-notes.md 一致
+A005,資料,src/constants/encouragements.ts,每日血糖血壓打卡之台式暖心鼓勵語句（背景靜默洗牌運作）,專題自擬繁體中文鼓勵語句,自有文字,已建立,前端隱藏語庫數量自介，僅於打卡後呈現當次鼓勵
+A006,圖像,src/components/ChibiMascot.tsx,柴犬小醫師、貓咪清道夫、飯糰君、糖果小精靈等Ｑ版向量插圖,專題原創行內 SVG 繪製,自有向量素材（Apache-2.0）,已建立,無外部版權圖檔依賴
+A007,圖示,lucide-react (npm 套件),系統介面通用向量圖示,Lucide Icons 開源套件,ISC License,已建立,隨前端建置打包
+A008,音訊,assets/audio/,語音提醒與語音輸入播報,不列入 MVP,不適用,不需準備,不應擅自加入功能
+A009,影片,assets/video/,衛教示範影片,不列入 MVP,不適用,不需準備,不應擅自加入功能
