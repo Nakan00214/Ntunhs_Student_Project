@@ -29,7 +29,9 @@ import {
   ChevronRight,
   Check,
   BookOpen,
+  Pencil,
 } from 'lucide-react';
+import { EditLogModal } from './EditLogModal';
 
 export type LogbookSubTab = 'record' | 'history' | 'rewards';
 
@@ -47,6 +49,7 @@ interface DailyLogbookViewProps {
     tags: string[];
     note?: string;
   }) => void;
+  onUpdateLog: (updated: DailyLogEntry) => void;
   onDeleteLog: (id: string) => void;
   onLoadSampleSixDays: () => void;
   onImportLogs: (entries: DailyLogEntry[]) => void;
@@ -60,6 +63,7 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
   subTab: controlledSubTab,
   onChangeSubTab,
   onAddLog,
+  onUpdateLog,
   onDeleteLog,
   onLoadSampleSixDays,
   onImportLogs,
@@ -84,6 +88,10 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+
+  // Edit past record modal state
+  const [editingEntry, setEditingEntry] = useState<DailyLogEntry | null>(null);
+  const [editNotice, setEditNotice] = useState<string | null>(null);
 
   // History filter & Calendar month navigation
   const [trendRange, setTrendRange] = useState<7 | 30>(7);
@@ -663,6 +671,12 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               )}
             </div>
 
+            {editNotice && (
+              <div className="text-xs sm:text-sm font-bold text-[#4B682E] bg-[#E2EAC8]/60 px-3 py-2 rounded-xl">
+                {editNotice}
+              </div>
+            )}
+
             {sortedLogs.length === 0 ? (
               <div className="p-4 rounded-2xl bg-[#FAF5EE] border border-dashed border-[#DFD3BC] text-center space-y-2.5">
                 <p className="text-xs sm:text-sm text-[#7D6B58]">
@@ -700,14 +714,26 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                             {SLOT_LABELS[item.slot].emoji} {SLOT_LABELS[item.slot].short}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          aria-label="刪除此筆紀錄"
-                          onClick={() => onDeleteLog(item.id)}
-                          className="min-w-[32px] min-h-[32px] -mt-1 -mr-1 rounded-lg text-[#A89885] hover:text-[#B84A66] hover:bg-white flex items-center justify-center shrink-0"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-0.5 -mt-1 -mr-1 shrink-0">
+                          <button
+                            type="button"
+                            aria-label="修改此筆紀錄"
+                            title="修改此筆紀錄"
+                            onClick={() => setEditingEntry(item)}
+                            className="min-w-[32px] min-h-[32px] rounded-lg text-[#7D6B58] hover:text-[#4B682E] hover:bg-white flex items-center justify-center"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="刪除此筆紀錄"
+                            title="刪除此筆紀錄"
+                            onClick={() => onDeleteLog(item.id)}
+                            className="min-w-[32px] min-h-[32px] rounded-lg text-[#A89885] hover:text-[#B84A66] hover:bg-white flex items-center justify-center"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -993,6 +1019,12 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               📒 完整紙本風格紀錄清單（共 {sortedLogs.length} 筆）
             </h3>
 
+            {editNotice && (
+              <div className="text-xs sm:text-sm font-bold text-[#4B682E] bg-[#E2EAC8]/60 px-3 py-2 rounded-xl">
+                {editNotice}
+              </div>
+            )}
+
             {sortedLogs.length === 0 ? (
               <div className="py-8 text-center space-y-3">
                 <p className="text-sm text-[#7D6B58]">
@@ -1028,14 +1060,26 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                             {SLOT_LABELS[log.slot].emoji} {SLOT_LABELS[log.slot].label}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          aria-label="刪除此筆紀錄"
-                          onClick={() => onDeleteLog(log.id)}
-                          className="min-w-[36px] min-h-[36px] -mt-1 -mr-1 rounded-lg text-[#A89885] hover:text-[#B84A66] hover:bg-white flex items-center justify-center"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-0.5 -mt-1 -mr-1 shrink-0">
+                          <button
+                            type="button"
+                            aria-label="修改此筆紀錄"
+                            title="修改此筆紀錄"
+                            onClick={() => setEditingEntry(log)}
+                            className="min-w-[36px] min-h-[36px] rounded-lg text-[#7D6B58] hover:text-[#4B682E] hover:bg-white flex items-center justify-center"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="刪除此筆紀錄"
+                            title="刪除此筆紀錄"
+                            onClick={() => onDeleteLog(log.id)}
+                            className="min-w-[36px] min-h-[36px] rounded-lg text-[#A89885] hover:text-[#B84A66] hover:bg-white flex items-center justify-center"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3">
@@ -1234,6 +1278,18 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* Edit Past Log Entry Modal */}
+      <EditLogModal
+        entry={editingEntry}
+        onSave={(updated) => {
+          onUpdateLog(updated);
+          setEditingEntry(null);
+          setEditNotice(`✅ 已更新 ${updated.dateStr} ${updated.timeStr} 的紀錄！`);
+          window.setTimeout(() => setEditNotice(null), 3500);
+        }}
+        onClose={() => setEditingEntry(null)}
+      />
     </div>
   );
 };

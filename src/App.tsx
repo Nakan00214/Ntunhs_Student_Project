@@ -213,6 +213,19 @@ export default function App() {
     setLogs((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const handleUpdateLog = (updated: DailyLogEntry) => {
+    setLogs((prev) =>
+      prev
+        .map((item) => (item.id === updated.id ? updated : item))
+        .sort((a, b) => b.timestamp - a.timestamp)
+    );
+    setCelebrationState((prev) =>
+      prev.entry && prev.entry.id === updated.id
+        ? { ...prev, entry: updated }
+        : prev
+    );
+  };
+
   const handleLoadSampleSixDays = () => {
     const sample = createSampleSixDayLogs();
     setLogs(sample);
@@ -331,6 +344,7 @@ export default function App() {
             subTab={logbookSubTab}
             onChangeSubTab={setLogbookSubTab}
             onAddLog={handleAddLog}
+            onUpdateLog={handleUpdateLog}
             onDeleteLog={handleDeleteLog}
             onLoadSampleSixDays={handleLoadSampleSixDays}
             onImportLogs={handleImportLogs}
