@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   HealthInputs,
   MetabolicSyndromeResult,
@@ -7,8 +7,9 @@ import {
   RadarDataPoint,
 } from '../types/health';
 import { calculateBMI } from '../utils/healthCalculator';
+import { MealSlotKey, pickNextMealSwap } from '../constants/mealSwapsBank';
 import { ChibiMascot } from './ChibiMascot';
-import { Stethoscope, Printer, RotateCcw } from 'lucide-react';
+import { Stethoscope, Printer, RotateCcw, RefreshCw } from 'lucide-react';
 
 interface TechoResultViewProps {
   inputs: HealthInputs;
@@ -16,6 +17,7 @@ interface TechoResultViewProps {
   metrics: MetricEvaluation[];
   radarData: RadarDataPoint[];
   prescription: LifestylePrescription;
+  onMealSwapsChange?: (swaps: LifestylePrescription['dietPlan']['mealSwaps']) => void;
   onRetakeQuiz: () => void;
   onPrintReport: () => void;
   onOpenGuidelines: () => void;
@@ -26,6 +28,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
   result,
   radarData,
   prescription,
+  onMealSwapsChange,
   onRetakeQuiz,
   onPrintReport,
 }) => {
@@ -39,6 +42,77 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
     false,
     false,
   ]);
+
+  const slotOrder: MealSlotKey[] = ['breakfast', 'lunch', 'dinner'];
+  const slotBtnLabels = ['換一個早餐方案', '換一個午餐方案', '換一個晚餐方案'];
+  const [activeMealSwaps, setActiveMealSwaps] = useState(() =>
+    prescription.dietPlan.mealSwaps.map((item, idx) => ({
+      ...item,
+      swapId: `init_${idx}`,
+    }))
+  );
+  const seenSwapIdsRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    const initial = prescription.dietPlan.mealSwaps.map((item, idx) => ({
+      ...item,
+      swapId: `init_${idx}`,
+    }));
+    setActiveMealSwaps(initial);
+  }, [prescription]);
+
+  const handleSwapSingleMeal = (idx: number) => {
+    const slotKey = slotOrder[idx] ?? 'lunch';
+    const currentId = activeMealSwaps[idx]?.swapId;
+    const next = pickNextMealSwap(slotKey, seenSwapIdsRef.current, currentId);
+    setActiveMealSwaps((prev) => {
+      const updated = prev.map((item, i) =>
+        i === idx
+          ? {
+              meal: next.meal,
+              avoid: next.avoid,
+              replaceWith: next.replaceWith,
+              reason: next.reason,
+              swapId: next.id,
+            }
+          : item
+      );
+      onMealSwapsChange?.(
+        updated.map(({ meal, avoid, replaceWith, reason }) => ({
+          meal,
+          avoid,
+          replaceWith,
+          reason,
+        }))
+      );
+      return updated;
+    });
+  };
+
+  const handleSwapAllMeals = () => {
+    setActiveMealSwaps((prev) => {
+      const updated = prev.map((item, idx) => {
+        const slotKey = slotOrder[idx] ?? 'lunch';
+        const next = pickNextMealSwap(slotKey, seenSwapIdsRef.current, item.swapId);
+        return {
+          meal: next.meal,
+          avoid: next.avoid,
+          replaceWith: next.replaceWith,
+          reason: next.reason,
+          swapId: next.id,
+        };
+      });
+      onMealSwapsChange?.(
+        updated.map(({ meal, avoid, replaceWith, reason }) => ({
+          meal,
+          avoid,
+          replaceWith,
+          reason,
+        }))
+      );
+      return updated;
+    });
+  };
 
   const toggleDay = (idx: number) => {
     setCheckedDays((prev) => prev.map((v, i) => (i === idx ? !v : v)));
@@ -339,22 +413,32 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
 
       {/* Bento Meal Swap Rx */}
       <div className="bg-white rounded-3xl p-5 sm:p-8 border-2 border-[#EADFC9] shadow-xs techo-paper space-y-4">
-        <div className="pb-3 border-b-2 border-[#FAF5EE]">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base sm:text-xl font-black text-[#3E3228]">
-              🍱 日系手帳元氣便當：一日三餐替換方
-            </h2>
-            <span className="text-xs font-bold text-[#4B682E]">· 得舒飲食 DASH 原則</span>
+        <div className="pb-3 border-b-2 border-[#FAF5EE] flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base sm:text-xl font-black text-[#3E3228]">
+                🍱 日系手帳元氣便當：一日三餐替換方
+              </h2>
+              <span className="text-xs font-bold text-[#4B682E]">· 得舒飲食 DASH 原則</span>
+            </div>
+            <p className="text-xs sm:text-sm text-[#6B5A4B] mt-1">
+              美味吃飽不挨餓！把外食高鈉地雷換成元氣料理，不喜歡這組也可以隨時點下方按鈕換方案
+            </p>
           </div>
-          <p className="text-xs sm:text-sm text-[#6B5A4B] mt-1">
-            美味吃飽不挨餓！把外食高鈉地雷換成元氣料理，守護肝臟與胰臟
-          </p>
+          <button
+            type="button"
+            onClick={handleSwapAllMeals}
+            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FFF6EB] hover:bg-[#FCECD8] border-2 border-[#F6D3AC] text-xs sm:text-sm font-black text-[#A85F18] transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+          >
+            <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+            <span>三餐全部換一組</span>
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {prescription.dietPlan.mealSwaps.map((item, idx) => (
+          {activeMealSwaps.map((item, idx) => (
             <div
-              key={idx}
+              key={`${idx}_${item.swapId}`}
               className="p-4 rounded-2xl bg-[#FAF5EE] border-2 border-[#EBE4D8] flex flex-col justify-between"
             >
               <div>
@@ -377,8 +461,18 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="text-xs sm:text-sm text-[#6B5A4B] mt-3 pt-2.5 border-t border-[#EBE4D8] leading-relaxed">
-                💡 {item.reason}
+              <div className="mt-3 pt-2.5 border-t border-[#EBE4D8] space-y-3">
+                <div className="text-xs sm:text-sm text-[#6B5A4B] leading-relaxed">
+                  💡 {item.reason}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSwapSingleMeal(idx)}
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#E2EAC8]/60 border-2 border-[#C3D899] text-xs sm:text-sm font-black text-[#4B682E] transition-all active:scale-[0.98] flex items-center justify-center gap-1.5"
+                >
+                  <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+                  <span>{slotBtnLabels[idx] || '換一個替換方案'}</span>
+                </button>
               </div>
             </div>
           ))}

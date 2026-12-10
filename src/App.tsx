@@ -126,6 +126,27 @@ export default function App() {
     () => generateLifestylePrescription(inputs, metabolicResult),
     [inputs, metabolicResult]
   );
+  const [customMealSwaps, setCustomMealSwaps] = useState<
+    typeof prescription.dietPlan.mealSwaps | null
+  >(null);
+
+  useEffect(() => {
+    setCustomMealSwaps(null);
+  }, [prescription]);
+
+  const effectivePrescription = useMemo(
+    () =>
+      customMealSwaps
+        ? {
+            ...prescription,
+            dietPlan: {
+              ...prescription.dietPlan,
+              mealSwaps: customMealSwaps,
+            },
+          }
+        : prescription,
+    [prescription, customMealSwaps]
+  );
 
   const recentTrendText = useMemo(() => {
     const recentG = logs
@@ -228,8 +249,15 @@ export default function App() {
 
   const handleLoadSampleSixDays = () => {
     const sample = createSampleSixDayLogs();
-    setLogs(sample);
-    setSeenIds(sample.map((s) => s.encouragementId));
+    setLogs((prev) => {
+      const nonSample = prev.filter((item) => !item.id.startsWith('sample_'));
+      return [...nonSample, ...sample].sort((a, b) => b.timestamp - a.timestamp);
+    });
+    setSeenIds((prev) => {
+      const next = new Set(prev);
+      for (const s of sample) next.add(s.encouragementId);
+      return Array.from(next);
+    });
   };
 
   const handleImportLogs = (imported: DailyLogEntry[]) => {
@@ -405,6 +433,7 @@ export default function App() {
                 metrics={metrics}
                 radarData={radarData}
                 prescription={prescription}
+                onMealSwapsChange={setCustomMealSwaps}
                 onRetakeQuiz={() => {
                   setIsResultView(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -487,7 +516,7 @@ export default function App() {
           inputs={inputs}
           result={metabolicResult}
           metrics={metrics}
-          prescription={prescription}
+          prescription={effectivePrescription}
         />
       )}
     </div>

@@ -279,17 +279,25 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
             </div>
           </div>
 
-          {logs.length === 0 && (
-            <button
-              type="button"
-              onClick={onLoadSampleSixDays}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFF6EB] hover:bg-[#FCECD8] border-2 border-[#F6D3AC] text-xs sm:text-sm font-black text-[#A85F18] transition-colors flex items-center gap-1.5 whitespace-nowrap"
-            >
-              <Sparkles className="w-4 h-4 shrink-0" />
-              <span>體驗 6 天範例本本</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              onLoadSampleSixDays();
+              setImportNotice('✨ 已一次載入過去 6 天連續範例紀錄！可到「紀錄本」看趨勢曲線或再打卡解鎖 7 天徽章。');
+              window.setTimeout(() => setImportNotice(null), 4500);
+            }}
+            className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FFF6EB] hover:bg-[#FCECD8] border-2 border-[#F6D3AC] text-xs sm:text-sm font-black text-[#A85F18] transition-colors active:scale-95 flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>載入 6 天範例</span>
+          </button>
         </div>
+
+        {importNotice && (
+          <div className="mt-3 text-xs sm:text-sm font-bold text-[#4B682E] bg-[#E2EAC8]/70 border border-[#C3D899] px-3 py-2 rounded-xl">
+            {importNotice}
+          </div>
+        )}
 
         {/* Next Badge Progress Bar */}
         <div className="mt-4 pt-3 border-t border-[#FAF5EE]">
@@ -872,97 +880,320 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               </div>
             </div>
 
-            {/* Clean SVG Glucose Trend Chart */}
+            {/* High-Contrast Auto-Zoom Glucose Trend Chart */}
             {trendSummary.gLogs.length >= 2 ? (
-              <div className="pt-2">
-                <div className="text-xs sm:text-sm font-bold text-[#5D4E37] mb-2">
-                  🍬 血糖變化曲線（綠帶為 70–140 參考平穩區）
-                </div>
-                <div className="w-full overflow-x-auto">
-                  <svg
-                    viewBox="0 0 360 155"
-                    className="w-full h-40 overflow-visible select-none"
-                  >
-                    {/* Safe band 70 - 140 on scale 50..240 */}
-                    {(() => {
-                      const minG = 50;
-                      const maxG = 240;
-                      const toY = (val: number) => {
-                        const clamped = Math.min(maxG, Math.max(minG, val));
-                        return 125 - ((clamped - minG) / (maxG - minG)) * 105;
-                      };
-                      const y140 = toY(140);
-                      const y70 = toY(70);
-                      const pts = trendSummary.gLogs.slice(-12);
-                      const stepX = pts.length > 1 ? 300 / (pts.length - 1) : 0;
-                      const polyline = pts
-                        .map((p, i) => `${35 + i * stepX},${toY(p.glucose || 100)}`)
-                        .join(' ');
-                      return (
-                        <>
-                          <rect
-                            x="30"
-                            y={y140}
-                            width="315"
-                            height={y70 - y140}
-                            fill="#E2EAC8"
-                            opacity="0.55"
-                            rx="4"
-                          />
-                          <text x="4" y={y140 + 4} fontSize="10" className="fill-[#5A7A3A] font-mono">
-                            140
+              <div className="pt-2 space-y-2.5">
+                {(() => {
+                  const pts = trendSummary.gLogs.slice(-12);
+                  const vals = pts.map((p) => p.glucose || 100);
+                  const rawMin = Math.min(...vals);
+                  const rawMax = Math.max(...vals);
+                  const swing = rawMax - rawMin;
+                  const hasDanger = pts.some(
+                    (p) => evaluateGlucoseStatus(p.glucose || 100, p.slot).level === 'danger'
+                  );
+                  const hasWarning = pts.some(
+                    (p) => evaluateGlucoseStatus(p.glucose || 100, p.slot).level === 'warning'
+                  );
+
+                  // Dynamic auto-zoom Y-axis so a 20 mg/dL change produces strong visual slope
+                  let minG = Math.max(40, Math.floor((rawMin - 14) / 10) * 10);
+                  let maxG = Math.min(320, Math.ceil((rawMax + 18) / 10) * 10);
+                  if (maxG - minG < 60) {
+                    const pad = Math.ceil((60 - (maxG - minG)) / 2 / 5) * 5;
+                    minG = Math.max(40, minG - pad);
+                    maxG = Math.min(320, maxG + pad);
+                  }
+
+                  const plotTop = 26;
+                  const plotBottom = 186;
+                  const plotHeight = plotBottom - plotTop;
+                  const plotLeft = 42;
+                  const plotRight = 358;
+                  const plotWidth = plotRight - plotLeft;
+
+                  const toY = (val: number) => {
+                    const clamped = Math.min(maxG, Math.max(minG, val));
+                    return plotBottom - ((clamped - minG) / (maxG - minG)) * plotHeight;
+                  };
+
+                  const clampBand = (low: number, high: number) => {
+                    const bLow = Math.max(minG, low);
+                    const bHigh = Math.min(maxG, high);
+                    if (bHigh <= bLow) return null;
+                    const yTop = toY(bHigh);
+                    const yBot = toY(bLow);
+                    return { y: yTop, height: Math.max(0, yBot - yTop) };
+                  };
+
+                  const bandDangerHigh = clampBand(126, maxG);
+                  const bandWarning = clampBand(100, 126);
+                  const bandSafe = clampBand(70, 100);
+                  const bandDangerLow = clampBand(minG, 70);
+
+                  const stepX = pts.length > 1 ? (plotWidth - 28) / (pts.length - 1) : 0;
+                  const coords = pts.map((p, i) => {
+                    const g = p.glucose || 100;
+                    const st = evaluateGlucoseStatus(g, p.slot);
+                    return {
+                      p,
+                      g,
+                      st,
+                      cx: plotLeft + 14 + i * stepX,
+                      cy: toY(g),
+                    };
+                  });
+
+                  const levelRank = (lvl: string) =>
+                    lvl === 'danger' ? 2 : lvl === 'warning' ? 1 : 0;
+                  const levelColor = (lvl: string) =>
+                    lvl === 'danger' ? '#D94862' : lvl === 'warning' ? '#E08624' : '#5E8B2E';
+
+                  const areaPath =
+                    `M ${coords[0].cx},${plotBottom} ` +
+                    coords.map((c) => `L ${c.cx},${c.cy}`).join(' ') +
+                    ` L ${coords[coords.length - 1].cx},${plotBottom} Z`;
+
+                  const refLines = [
+                    { val: 140, label: '140 警戒', color: '#D94862', dash: '5 3' },
+                    { val: 126, label: '126 紅線', color: '#D94862', dash: '3 3' },
+                    { val: 100, label: '100 標準', color: '#C87624', dash: '4 3' },
+                    { val: 70, label: '70 低糖', color: '#D94862', dash: '4 3' },
+                  ].filter((r) => r.val > minG + 4 && r.val < maxG - 4);
+
+                  return (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs sm:text-sm font-black text-[#3E3228]">
+                          🍬 血糖變化曲線（自動放大波動）
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#6B5A4B]">
+                          <span className="flex items-center gap-1">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#5E8B2E] inline-block" />
+                            理想
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#E08624] inline-block" />
+                            偏高/波動
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#D94862] inline-block" />
+                            紅字警戒
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Fluctuation / Crisis Alert Banner */}
+                      {(hasDanger || swing >= 20) && (
+                        <div
+                          className={`p-3 rounded-2xl border-2 text-xs sm:text-sm font-bold leading-snug flex flex-wrap items-center justify-between gap-2 ${
+                            hasDanger || swing >= 35
+                              ? 'bg-[#FDE8E9] border-[#F4A7B9] text-[#9A2C46]'
+                              : 'bg-[#FFF3D2] border-[#F6C555] text-[#8F5212]'
+                          }`}
+                        >
+                          <span>
+                            {hasDanger
+                              ? `🚨 偵測到紅字高／低血糖（區間 ${rawMin}–${rawMax} mg/dL，落差 ${swing} mg/dL），請留意飲食與回診追蹤！`
+                              : `⚠️ 血糖上下落差達 ${swing} mg/dL（${rawMin} → ${rawMax}），波動已超過 20，建議檢視餐食澱粉與作息！`}
+                          </span>
+                        </div>
+                      )}
+
+                      {!hasDanger && swing < 20 && hasWarning && (
+                        <div className="p-2.5 rounded-2xl bg-[#FFF6E5] border border-[#F6D3AC] text-xs font-bold text-[#8F5212]">
+                          💡 近期數值落在偏高前期（{rawMin}–{rawMax} mg/dL），差一點就能回到 100 以下理想綠區！
+                        </div>
+                      )}
+
+                      <div className="w-full rounded-2xl bg-[#FFFDFA] border border-[#EBE4D8] p-2">
+                        <svg
+                          viewBox="0 0 380 225"
+                          className="w-full h-56 sm:h-64 select-none"
+                        >
+                          <defs>
+                            <linearGradient id="glucoseAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop
+                                offset="0%"
+                                stopColor={hasDanger ? '#D94862' : hasWarning ? '#E08624' : '#7BA23F'}
+                                stopOpacity="0.22"
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor={hasDanger ? '#D94862' : hasWarning ? '#E08624' : '#7BA23F'}
+                                stopOpacity="0.02"
+                              />
+                            </linearGradient>
+                          </defs>
+
+                          {/* Clinical Color Risk Bands */}
+                          {bandDangerHigh && (
+                            <rect
+                              x={plotLeft}
+                              y={bandDangerHigh.y}
+                              width={plotWidth}
+                              height={bandDangerHigh.height}
+                              fill="#FDE8E9"
+                              opacity="0.7"
+                            />
+                          )}
+                          {bandWarning && (
+                            <rect
+                              x={plotLeft}
+                              y={bandWarning.y}
+                              width={plotWidth}
+                              height={bandWarning.height}
+                              fill="#FFF3D2"
+                              opacity="0.65"
+                            />
+                          )}
+                          {bandSafe && (
+                            <rect
+                              x={plotLeft}
+                              y={bandSafe.y}
+                              width={plotWidth}
+                              height={bandSafe.height}
+                              fill="#E2EAC8"
+                              opacity="0.6"
+                            />
+                          )}
+                          {bandDangerLow && (
+                            <rect
+                              x={plotLeft}
+                              y={bandDangerLow.y}
+                              width={plotWidth}
+                              height={bandDangerLow.height}
+                              fill="#FDE8E9"
+                              opacity="0.75"
+                            />
+                          )}
+
+                          {/* Top & Bottom Y-Axis Scale Bounds */}
+                          <text
+                            x={plotLeft - 6}
+                            y={plotTop + 4}
+                            textAnchor="end"
+                            fontSize="10"
+                            className="fill-[#8A7968] font-mono font-bold"
+                          >
+                            {maxG}
                           </text>
-                          <text x="8" y={y70 + 4} fontSize="10" className="fill-[#5A7A3A] font-mono">
-                            70
+                          <text
+                            x={plotLeft - 6}
+                            y={plotBottom + 3}
+                            textAnchor="end"
+                            fontSize="10"
+                            className="fill-[#8A7968] font-mono font-bold"
+                          >
+                            {minG}
                           </text>
-                          <polyline
-                            fill="none"
-                            stroke="#7BA23F"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            points={polyline}
-                          />
-                          {pts.map((p, i) => {
-                            const cx = 35 + i * stepX;
-                            const cy = toY(p.glucose || 100);
-                            const st = evaluateGlucoseStatus(p.glucose || 100, p.slot);
+
+                          {/* Reference Alert Lines */}
+                          {refLines.map((r) => {
+                            const ry = toY(r.val);
+                            return (
+                              <g key={r.val}>
+                                <line
+                                  x1={plotLeft}
+                                  y1={ry}
+                                  x2={plotRight}
+                                  y2={ry}
+                                  stroke={r.color}
+                                  strokeWidth="1.25"
+                                  strokeDasharray={r.dash}
+                                  opacity="0.8"
+                                />
+                                <text
+                                  x={plotLeft - 6}
+                                  y={ry + 3.5}
+                                  textAnchor="end"
+                                  fontSize="9.5"
+                                  fontWeight="bold"
+                                  fill={r.color}
+                                  className="font-mono"
+                                >
+                                  {r.val}
+                                </text>
+                              </g>
+                            );
+                          })}
+
+                          {/* Soft Area Fill Under Curve */}
+                          <path d={areaPath} fill="url(#glucoseAreaGrad)" />
+
+                          {/* Risk-Colored Line Segments */}
+                          {coords.slice(1).map((c, idx) => {
+                            const prev = coords[idx];
+                            const segLevel =
+                              levelRank(c.st.level) >= levelRank(prev.st.level)
+                                ? c.st.level
+                                : prev.st.level;
+                            const strokeColor = levelColor(segLevel);
+                            return (
+                              <line
+                                key={`seg_${prev.p.id}_${c.p.id}`}
+                                x1={prev.cx}
+                                y1={prev.cy}
+                                x2={c.cx}
+                                y2={c.cy}
+                                stroke={strokeColor}
+                                strokeWidth="3.5"
+                                strokeLinecap="round"
+                              />
+                            );
+                          })}
+
+                          {/* Data Points & Value Callouts */}
+                          {coords.map(({ p, g, st, cx, cy }) => {
+                            const dotColor = levelColor(st.level);
+                            const isAlert = st.level === 'danger' || st.level === 'warning';
                             return (
                               <g key={p.id}>
+                                {isAlert && (
+                                  <circle
+                                    cx={cx}
+                                    cy={cy}
+                                    r="9.5"
+                                    fill={dotColor}
+                                    opacity="0.2"
+                                  />
+                                )}
                                 <circle
                                   cx={cx}
                                   cy={cy}
-                                  r="5"
-                                  fill={st.level === 'danger' ? '#E08A9E' : '#7BA23F'}
+                                  r="5.5"
+                                  fill={dotColor}
                                   stroke="#FFFFFF"
                                   strokeWidth="2"
                                 />
                                 <text
                                   x={cx}
-                                  y={cy - 9}
+                                  y={cy - 11}
                                   textAnchor="middle"
-                                  fontSize="10"
-                                  className="font-mono font-bold fill-[#3E3228]"
+                                  fontSize="11"
+                                  fontWeight="900"
+                                  fill={st.level === 'danger' ? '#B84A66' : st.level === 'warning' ? '#A85F18' : '#2F451C'}
+                                  className="font-mono"
                                 >
-                                  {p.glucose}
+                                  {g}
                                 </text>
                                 <text
                                   x={cx}
-                                  y="146"
+                                  y="208"
                                   textAnchor="middle"
                                   fontSize="9.5"
-                                  className="font-mono fill-[#8A7968]"
+                                  className="font-mono fill-[#7D6B58]"
                                 >
                                   {p.dateStr.slice(5)}
                                 </text>
                               </g>
                             );
                           })}
-                        </>
-                      );
-                    })()}
-                  </svg>
-                </div>
+                        </svg>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             ) : (
               <div className="p-4 rounded-2xl bg-[#FAF5EE] text-center text-sm text-[#7D6B58]">
@@ -970,7 +1201,7 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               </div>
             )}
 
-            {/* Export / Import / Clinic Print Actions */}
+            {/* Export / Import / Sample / Clinic Print Actions */}
             <div className="pt-3 border-t border-[#FAF5EE] flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -979,6 +1210,18 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
               >
                 <Printer className="w-4 h-4" />
                 <span>列印回診紀錄表</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onLoadSampleSixDays();
+                  setImportNotice('✨ 已載入過去 6 天連續範例紀錄！');
+                  window.setTimeout(() => setImportNotice(null), 4000);
+                }}
+                className="min-h-[44px] px-3.5 text-sm font-black text-[#A85F18] bg-[#FFF6EB] hover:bg-[#FCECD8] border border-[#F6D3AC] rounded-xl flex items-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>載入 6 天範例</span>
               </button>
               <button
                 type="button"
