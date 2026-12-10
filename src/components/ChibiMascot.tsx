@@ -23,10 +23,10 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
 }) => {
   return (
     <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 my-2 select-none">
-      {/* Mascot Avatar Frame */}
+      {/* 16-Bit RPG Party Companion Portrait Frame */}
       <div
         style={{ width: size, height: size }}
-        className="relative shrink-0 flex items-center justify-center p-2 rounded-3xl bg-[#FFF8EE] border-2 border-[#EADEC9] shadow-xs hover:scale-105 transition-transform"
+        className="relative shrink-0 flex items-center justify-center p-2 rounded-lg bg-[#111834] border-2 border-[#E4BE64] shadow-[inset_0_0_0_2px_#080C1C,3px_3px_0_#05070F] hover:scale-105 transition-transform"
       >
         {/* Render SVG based on type */}
         {type === 'shiba_scale' && (
@@ -211,11 +211,12 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
         )}
       </div>
 
-      {/* Cute Japanese Speech Bubble */}
+      {/* 16-Bit RPG Companion Dialogue Window */}
       {comment && (
-        <div className="w-full sm:w-auto flex-1 bg-[#FFF8EE] border border-[#EADEC9] p-3.5 sm:p-4 rounded-2xl text-sm text-[#4A3C31] shadow-2xs leading-relaxed relative">
-          <div className="font-bold text-[#C87624] text-xs sm:text-sm mb-1 flex items-center gap-1">
-            <span>💬 小夥伴叮嚀：</span>
+        <div className="w-full sm:w-auto flex-1 bg-[#0D1329] border-2 border-[#425592] p-3.5 sm:p-4 rounded-lg text-sm text-[#F8F3E6] shadow-[inset_0_0_0_1px_#080C1B,2px_2px_0_#05070F] leading-relaxed relative">
+          <div className="font-editorial text-[#F7C352] text-xs sm:text-sm mb-1 flex items-center gap-1.5">
+            <span className="rpg-cursor text-[#38D98A]">▶</span>
+            <span>公會夥伴叮嚀：</span>
           </div>
           {comment}
         </div>

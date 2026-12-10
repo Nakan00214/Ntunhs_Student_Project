@@ -1,7 +1,7 @@
 import React from 'react';
 import { PRESET_CASES } from '../constants/presets';
 import { HealthInputs } from '../types/health';
-import { X, ArrowRight } from 'lucide-react';
+import { X, ArrowRight, Sparkles } from 'lucide-react';
 
 interface QuickPresetModalProps {
   isOpen: boolean;
@@ -20,25 +20,26 @@ export const QuickPresetModal: React.FC<QuickPresetModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/45 backdrop-blur-xs no-print"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#04060F]/80 backdrop-blur-xs no-print"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-t-2 sm:border-2 border-[#E8E2D5] shadow-xl techo-paper max-h-[88vh] overflow-y-auto"
+        className="journal-sheet rounded-t-2xl sm:rounded-xl max-w-2xl w-full p-5 sm:p-7 max-h-[88vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Mobile drag handle */}
-        <div className="w-10 h-1.5 bg-[#DFD3BC] rounded-full mx-auto mb-3 sm:hidden" />
+        <div className="w-10 h-1.5 bg-[#425592] rounded-full mx-auto mb-3 sm:hidden" />
 
-        <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-[#F2ECE0] mb-4">
+        <div className="flex items-start justify-between gap-3 pb-3.5 border-b-2 border-[#26325C] mb-4">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">✨</span>
+            <div className="w-9 h-9 rounded-md rpg-btn-gold flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[#3E3228]">
-                1 秒載入常見生活案例
+              <h2 className="font-editorial text-base sm:text-lg font-bold text-[#F7C352]">
+                1 秒載入公會冒險案例
               </h2>
-              <p className="text-xs sm:text-sm text-[#7D6B58] mt-0.5">
-                選擇典型健檢報告情境，立即體驗評估與生活處方
+              <p className="text-xs sm:text-sm text-[#93A0C8] mt-0.5">
+                選擇典型健檢報告情境，立即體驗評估與補血生活處方
               </p>
             </div>
           </div>
@@ -46,7 +47,7 @@ export const QuickPresetModal: React.FC<QuickPresetModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="關閉案例視窗"
-            className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 rounded-xl text-[#8A7968] hover:text-[#3E3228] hover:bg-[#FAF5EE] flex items-center justify-center shrink-0"
+            className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 rounded-md text-[#93A0C8] hover:text-[#FFF7DF] hover:bg-[#1E2A54] flex items-center justify-center shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,24 +62,24 @@ export const QuickPresetModal: React.FC<QuickPresetModalProps> = ({
                 onSelectPreset(preset.data);
                 onClose();
               }}
-              className="w-full text-left p-4 rounded-2xl bg-[#FAF5EE] hover:bg-[#F3EFE6] active:scale-[0.99] border-2 border-[#EBE4D8] hover:border-[#C3D899] transition-all flex items-center justify-between gap-3 group"
+              className="w-full text-left p-4 rounded-lg well-inset hover:border-[#F7C352] active:translate-y-0.5 transition-all flex items-center justify-between gap-3 group"
             >
               <div className="flex items-start gap-3 min-w-0">
                 <span className="text-2xl shrink-0 mt-0.5">{icons[idx] || '📝'}</span>
                 <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-black text-[#3E3228] leading-snug">
+                  <div className="text-sm sm:text-base font-bold text-[#FFF7DF] leading-snug">
                     {preset.title}
                   </div>
-                  <div className="text-xs text-[#4B682E] font-bold mt-0.5">
+                  <div className="text-xs text-[#6CF0AD] font-bold mt-0.5">
                     {preset.demographic}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#6B5A4B] mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#CBD3EC] mt-1 leading-relaxed">
                     {preset.description}
                   </p>
                 </div>
               </div>
 
-              <div className="shrink-0 text-[#5A7A3A] group-hover:translate-x-1 transition-transform">
+              <div className="shrink-0 text-[#F7C352] group-hover:translate-x-1 transition-transform">
                 <ArrowRight className="w-5 h-5" />
               </div>
             </button>
