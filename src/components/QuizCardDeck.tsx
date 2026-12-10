@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { HealthInputs } from '../types/health';
 import { calculateBMI } from '../utils/healthCalculator';
 import { ChibiMascot } from './ChibiMascot';
-import { ChevronLeft, Sparkles, ArrowRight, Minus, Plus } from 'lucide-react';
+import { ChevronLeft, Sparkles, ArrowRight, Minus, Plus, Pill, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface QuizCardDeckProps {
   inputs: HealthInputs;
@@ -43,14 +43,14 @@ const TouchSliderControl: React.FC<TouchSliderControlProps> = ({
   };
 
   return (
-    <div className="bg-[#FAF5EE] p-4 sm:p-5 rounded-2xl border border-[#EBE4D8]">
+    <div className="well-inset p-4 sm:p-5 rounded-2xl">
       <div className="flex items-baseline justify-between gap-2 mb-2">
-        <label htmlFor={id} className="text-sm sm:text-base font-black text-[#3E3228]">
+        <label htmlFor={id} className="text-sm sm:text-base font-bold text-[#2B221B]">
           {label}
         </label>
-        <span className="font-mono tabular-nums text-lg sm:text-xl font-black text-[#5A7A3A] whitespace-nowrap">
+        <span className="font-clinical text-lg sm:text-xl font-bold text-[#3F6523] whitespace-nowrap">
           {value}{' '}
-          <span className="text-xs sm:text-sm font-bold text-[#7D6B58]">{unit}</span>
+          <span className="text-xs sm:text-sm font-semibold text-[#786757]">{unit}</span>
         </span>
       </div>
 
@@ -59,7 +59,7 @@ const TouchSliderControl: React.FC<TouchSliderControlProps> = ({
           type="button"
           aria-label={`減少 ${label}`}
           onClick={() => onChange(clamp(value - step))}
-          className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] hover:bg-[#F3EFE6] active:scale-95 transition-all flex items-center justify-center"
+          className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] hover:bg-[#F4EDE1] active:scale-95 transition-all flex items-center justify-center"
         >
           <Minus className="w-4 h-4" />
         </button>
@@ -79,14 +79,14 @@ const TouchSliderControl: React.FC<TouchSliderControlProps> = ({
           type="button"
           aria-label={`增加 ${label}`}
           onClick={() => onChange(clamp(value + step))}
-          className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] hover:bg-[#F3EFE6] active:scale-95 transition-all flex items-center justify-center"
+          className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] hover:bg-[#F4EDE1] active:scale-95 transition-all flex items-center justify-center"
         >
           <Plus className="w-4 h-4" />
         </button>
       </div>
 
       {hint && (
-        <span className="text-xs sm:text-sm text-[#7D6B58] block mt-1.5 leading-snug">
+        <span className="text-xs sm:text-sm text-[#786757] block mt-1.5 leading-snug">
           {hint}
         </span>
       )}
@@ -141,21 +141,21 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
 
   const stepTitles = [
     '身形體位筆記',
-    '飯糰肚子量量看',
-    '水管水壓與血壓',
-    '血液甜度與血糖',
-    '貓咪清道夫與油滴',
+    '腰圍量測筆記',
+    '居家與診間血壓',
+    '空腹血糖指標',
+    '血脂與好膽固醇',
   ];
 
   return (
     <div className="max-w-2xl mx-auto px-3 sm:px-4 py-3 sm:py-6">
-      {/* Step Indicator & Washi Bookmark */}
+      {/* Step Indicator */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-xs sm:text-sm font-black text-[#4B682E] tracking-wide bg-[#E2EAC8] px-3 py-1 rounded-full border border-[#C3D899] whitespace-nowrap shrink-0">
+          <span className="text-xs sm:text-sm font-bold text-[#3F6523] tracking-wide bg-[#E7F0DC] px-3 py-1 rounded-full border border-[#BED4A4] whitespace-nowrap shrink-0 font-clinical">
             第 {currentStep} / {totalSteps} 題
           </span>
-          <span className="text-sm sm:text-base font-bold text-[#5D4E37] truncate">
+          <span className="text-sm sm:text-base font-bold text-[#5B4C3E] truncate">
             {stepTitles[currentStep - 1]}
           </span>
         </div>
@@ -163,7 +163,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         <button
           type="button"
           onClick={onOpenPresets}
-          className="min-h-[40px] px-2.5 text-xs sm:text-sm font-black text-[#C87624] hover:text-[#A35D17] underline underline-offset-4 flex items-center gap-1 whitespace-nowrap shrink-0"
+          className="min-h-[40px] px-2.5 text-xs sm:text-sm font-bold text-[#9A510B] hover:text-[#7D4107] underline underline-offset-4 flex items-center gap-1 whitespace-nowrap shrink-0"
         >
           <Sparkles className="w-4 h-4 shrink-0" />
           <span>載入範例</span>
@@ -181,12 +181,12 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
             className="py-2 flex items-center focus-visible:outline-none"
           >
             <span
-              className={`h-2.5 w-full rounded-full transition-all ${
+              className={`h-2 w-full rounded-full transition-all ${
                 step === currentStep
-                  ? 'bg-[#7BA23F] ring-2 ring-[#C3D899]'
+                  ? 'bg-[#4E7A2E] ring-2 ring-[#BED4A4]'
                   : step < currentStep
-                  ? 'bg-[#A3B899]'
-                  : 'bg-[#EADFC9]'
+                  ? 'bg-[#94B479]'
+                  : 'bg-[#E2D6BF]'
               }`}
             />
           </button>
@@ -194,18 +194,15 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
       </div>
 
       {/* Main Journal Card */}
-      <div className="relative bg-white rounded-3xl p-5 sm:p-8 border-2 border-[#E8DFC8] shadow-sm techo-paper">
-        {/* Decorative Washi Tape on Card Top */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-6 washi-tape-sakura rounded-xs rotate-[-1deg]" />
-
+      <div className="journal-sheet rounded-3xl p-5 sm:p-8">
         {/* CARD 1: Body Profile (Shiba Scale Mascot) */}
         {currentStep === 1 && (
           <div className="space-y-5">
-            <div className="text-center pt-1">
-              <h2 className="text-xl sm:text-2xl font-black text-[#3E3228] tracking-tight text-balance">
-                第一步：柴犬測量員的體態日記 🐾
+            <div className="text-center">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B221B] text-balance">
+                第一步：柴犬測量員的體態日記
               </h2>
-              <p className="text-sm text-[#6B5A4B] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4C3E] mt-1.5 leading-relaxed">
                 生理性別會決定國健署腰圍（男 90 / 女 80）與好膽固醇標準唷！
               </p>
             </div>
@@ -222,21 +219,21 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               comment={`「旺旺！目前您的換算 BMI 是 ${bmiInfo.bmi}（${bmiInfo.label}）。維持規律散步與均衡飲食，就能保持元氣活力喔！」`}
             />
 
-            {/* Gender Toggle - High-legibility mobile cards */}
-            <div className="bg-[#FAF5EE] p-2 rounded-2xl border-2 border-[#EBE4D8] grid grid-cols-2 gap-2">
+            {/* Gender Toggle */}
+            <div className="well-inset p-1.5 rounded-2xl grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => update('gender', 'male')}
                 className={`min-h-[56px] px-3 py-2.5 rounded-xl transition-all flex flex-col items-center justify-center ${
                   isMale
-                    ? 'bg-[#7BA23F] text-white shadow-xs'
-                    : 'bg-white/90 text-[#5D4E37] hover:bg-white'
+                    ? 'bg-[#4E7A2E] text-white shadow-[0_2px_8px_-2px_rgba(78,122,46,0.4)]'
+                    : 'bg-[#FFFDF9] text-[#5B4C3E] hover:bg-white'
                 }`}
               >
-                <span className="text-sm sm:text-base font-black">👦 男性</span>
+                <span className="text-sm sm:text-base font-bold">男性</span>
                 <span
-                  className={`text-xs mt-0.5 font-semibold ${
-                    isMale ? 'text-white/90' : 'text-[#7D6B58]'
+                  className={`text-xs mt-0.5 font-medium ${
+                    isMale ? 'text-white/90' : 'text-[#786757]'
                   }`}
                 >
                   標準腰圍 &lt; 90 cm
@@ -247,14 +244,14 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                 onClick={() => update('gender', 'female')}
                 className={`min-h-[56px] px-3 py-2.5 rounded-xl transition-all flex flex-col items-center justify-center ${
                   !isMale
-                    ? 'bg-[#E08A9E] text-white shadow-xs'
-                    : 'bg-white/90 text-[#5D4E37] hover:bg-white'
+                    ? 'bg-[#C23B55] text-white shadow-[0_2px_8px_-2px_rgba(194,59,85,0.4)]'
+                    : 'bg-[#FFFDF9] text-[#5B4C3E] hover:bg-white'
                 }`}
               >
-                <span className="text-sm sm:text-base font-black">👧 女性</span>
+                <span className="text-sm sm:text-base font-bold">女性</span>
                 <span
-                  className={`text-xs mt-0.5 font-semibold ${
-                    !isMale ? 'text-white/90' : 'text-[#7D6B58]'
+                  className={`text-xs mt-0.5 font-medium ${
+                    !isMale ? 'text-white/90' : 'text-[#786757]'
                   }`}
                 >
                   標準腰圍 &lt; 80 cm
@@ -266,7 +263,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
             <div className="space-y-3.5">
               <TouchSliderControl
                 id="input-height"
-                label="📏 我的身高"
+                label="我的身高"
                 value={inputs.height}
                 unit="cm"
                 min={130}
@@ -275,7 +272,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               />
               <TouchSliderControl
                 id="input-weight"
-                label="⚖️ 我的體重"
+                label="我的體重"
                 value={inputs.weight}
                 unit="kg"
                 min={35}
@@ -285,40 +282,40 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               />
               <TouchSliderControl
                 id="input-age"
-                label="🎂 我的年齡"
+                label="我的年齡"
                 value={inputs.age}
                 unit="歲"
                 min={18}
                 max={90}
-                hint="💡 衛福部提醒：40 歲以上每 3 年享有 1 次免費成人健檢"
+                hint="衛福部提醒：2025 年起 30–39 歲每 5 年、40 歲以上每 3 年享有免費成人健檢"
                 onChange={(v) => update('age', v)}
               />
             </div>
 
             {/* Japanese Hanko Stamp for BMI */}
-            <div className="p-4 rounded-2xl bg-[#FFF6EB] border-2 border-[#F6D3AC] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#FFF4DF] border border-[#F2CB87] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs sm:text-sm text-[#C87624] font-black">
+                <div className="text-xs sm:text-sm text-[#9A510B] font-bold">
                   體態檢定結果
                 </div>
-                <div className="font-mono tabular-nums text-2xl font-black text-[#3E3228]">
+                <div className="font-clinical text-2xl font-bold text-[#2B221B]">
                   BMI {bmiInfo.bmi}
                 </div>
               </div>
               <div
                 className={`kawaii-stamp px-4 py-1.5 text-sm whitespace-nowrap ${
                   bmiInfo.status === 'normal'
-                    ? 'border-[#7BA23F] text-[#5A7A3A] bg-white'
+                    ? 'border-[#4E7A2E] text-[#3F6523] bg-[#FFFDF9]'
                     : bmiInfo.status === 'warning'
-                    ? 'border-[#E89B51] text-[#C87624] bg-white'
-                    : 'border-[#E08A9E] text-[#B84A66] bg-white'
+                    ? 'border-[#C46B14] text-[#9A510B] bg-[#FFFDF9]'
+                    : 'border-[#C23B55] text-[#A82E46] bg-[#FFFDF9]'
                 }`}
               >
                 {bmiInfo.status === 'normal'
-                  ? '🌸 合格維持'
+                  ? '合格維持'
                   : bmiInfo.status === 'warning'
-                  ? '⚠️ 邊緣注意'
-                  : '🔍 建議減重'}
+                  ? '邊緣注意'
+                  : '建議減重'}
               </div>
             </div>
           </div>
@@ -327,11 +324,11 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         {/* CARD 2: Waist (Onigiri Mascot) */}
         {currentStep === 2 && (
           <div className="space-y-5">
-            <div className="text-center pt-1">
-              <h2 className="text-xl sm:text-2xl font-black text-[#3E3228] tracking-tight text-balance">
-                第二步：肚肚飯糰君量量看 🍙
+            <div className="text-center">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B221B] text-balance">
+                第二步：肚肚飯糰君量量看
               </h2>
-              <p className="text-sm text-[#6B5A4B] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4C3E] mt-1.5 leading-relaxed">
                 腹部內臟脂肪是全身代謝的隱形發炎工廠唷
               </p>
             </div>
@@ -347,16 +344,16 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
             />
 
             {/* Waist Hero Scrubber */}
-            <div className="bg-[#FAF5EE] p-5 sm:p-6 rounded-3xl border-2 border-[#EBE4D8] text-center">
+            <div className="well-inset p-5 sm:p-6 rounded-3xl text-center">
               <label
                 htmlFor="input-waist"
-                className="text-sm sm:text-base text-[#5D4E37] font-black block mb-1"
+                className="text-sm sm:text-base text-[#5B4C3E] font-bold block mb-1"
               >
                 目前腰圍數值
               </label>
-              <div className="font-mono tabular-nums text-4xl sm:text-5xl font-black text-[#3E3228] my-2">
+              <div className="font-clinical text-4xl sm:text-5xl font-bold text-[#2B221B] my-2">
                 {inputs.waist}{' '}
-                <span className="text-lg font-bold text-[#7D6B58]">cm</span>
+                <span className="text-lg font-semibold text-[#786757]">cm</span>
               </div>
 
               <div className="flex items-center gap-2.5 my-3">
@@ -364,7 +361,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                   type="button"
                   aria-label="減少腰圍"
                   onClick={() => update('waist', Math.max(55, inputs.waist - 1))}
-                  className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                  className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] active:scale-95 flex items-center justify-center"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -381,18 +378,18 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                   type="button"
                   aria-label="增加腰圍"
                   onClick={() => update('waist', Math.min(125, inputs.waist + 1))}
-                  className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                  className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] active:scale-95 flex items-center justify-center"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold pt-1">
-                <span className="text-[#5A7A3A]">55 cm 輕盈</span>
-                <span className="px-3 py-1 rounded-full bg-white border border-[#EBE4D8] text-[#5D4E37]">
+                <span className="text-[#3F6523]">55 cm 輕盈</span>
+                <span className="px-3 py-1 rounded-full bg-[#FFFDF9] border border-[#E7DEC9] text-[#5B4C3E]">
                   紅字警戒：{isMale ? '男 ≥ 90 cm' : '女 ≥ 80 cm'}
                 </span>
-                <span className="text-[#C55B75]">125 cm</span>
+                <span className="text-[#C23B55]">125 cm</span>
               </div>
             </div>
           </div>
@@ -401,11 +398,11 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         {/* CARD 3: Blood Pressure (Heart Pump Chibi) */}
         {currentStep === 3 && (
           <div className="space-y-5">
-            <div className="text-center pt-1">
-              <h2 className="text-xl sm:text-2xl font-black text-[#3E3228] tracking-tight text-balance">
-                第三步：水管噴泉心臟醬 🚰
+            <div className="text-center">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B221B] text-balance">
+                第三步：水管噴泉心臟醬
               </h2>
-              <p className="text-sm text-[#6B5A4B] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4C3E] mt-1.5 leading-relaxed">
                 2022 台灣高血壓指引新修訂：居家血壓達 130/80 即需留心
               </p>
             </div>
@@ -443,18 +440,21 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               />
             </div>
 
-            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF6EB] border-2 border-[#F6D3AC] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FCECD8] transition-colors">
-              <span className="text-sm font-black text-[#4A3C31] leading-snug">
-                💊 目前有定時服用降血壓藥物
-                <span className="block text-xs font-medium text-[#7D6B58] mt-0.5">
-                  依國健署準則，服藥控制中亦計入代謝指標
+            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF4DF] border border-[#F2CB87] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FBE7C3] transition-colors">
+              <span className="text-sm font-bold text-[#2B221B] leading-snug flex items-start gap-2">
+                <Pill className="w-4 h-4 text-[#C46B14] shrink-0 mt-0.5" />
+                <span>
+                  目前有定時服用降血壓藥物
+                  <span className="block text-xs font-medium text-[#786757] mt-0.5">
+                    依國健署準則，服藥控制中亦計入代謝指標
+                  </span>
                 </span>
               </span>
               <input
                 type="checkbox"
                 checked={inputs.takesBPMeds}
                 onChange={(e) => update('takesBPMeds', e.target.checked)}
-                className="w-5 h-5 accent-[#7BA23F] rounded shrink-0"
+                className="w-5 h-5 accent-[#4E7A2E] rounded shrink-0"
               />
             </label>
           </div>
@@ -463,11 +463,11 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         {/* CARD 4: Glucose (Sugar Fairy Chibi) */}
         {currentStep === 4 && (
           <div className="space-y-5">
-            <div className="text-center pt-1">
-              <h2 className="text-xl sm:text-2xl font-black text-[#3E3228] tracking-tight text-balance">
-                第四步：甜甜糖果小精靈 🍬
+            <div className="text-center">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B221B] text-balance">
+                第四步：甜甜糖果小精靈
               </h2>
-              <p className="text-sm text-[#6B5A4B] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4C3E] mt-1.5 leading-relaxed">
                 正常空腹血糖應 &lt; 100 mg/dL，100～125 為糖尿病前期
               </p>
             </div>
@@ -482,16 +482,16 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               }
             />
 
-            <div className="bg-[#FAF5EE] p-5 sm:p-6 rounded-3xl border-2 border-[#EBE4D8] text-center">
+            <div className="well-inset p-5 sm:p-6 rounded-3xl text-center">
               <label
                 htmlFor="input-glucose"
-                className="text-sm sm:text-base text-[#5D4E37] font-black block mb-1"
+                className="text-sm sm:text-base text-[#5B4C3E] font-bold block mb-1"
               >
                 空腹 8 小時抽血數值
               </label>
-              <div className="font-mono tabular-nums text-4xl sm:text-5xl font-black text-[#3E3228] my-2">
+              <div className="font-clinical text-4xl sm:text-5xl font-bold text-[#2B221B] my-2">
                 {inputs.fastingGlucose}{' '}
-                <span className="text-lg font-bold text-[#7D6B58]">mg/dL</span>
+                <span className="text-lg font-semibold text-[#786757]">mg/dL</span>
               </div>
 
               <div className="flex items-center gap-2.5 my-3">
@@ -499,7 +499,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                   type="button"
                   aria-label="減少空腹血糖"
                   onClick={() => update('fastingGlucose', Math.max(65, inputs.fastingGlucose - 1))}
-                  className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                  className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] active:scale-95 flex items-center justify-center"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -516,30 +516,31 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                   type="button"
                   aria-label="增加空腹血糖"
                   onClick={() => update('fastingGlucose', Math.min(220, inputs.fastingGlucose + 1))}
-                  className="w-11 h-11 shrink-0 rounded-xl bg-white border-2 border-[#E8DFC8] text-[#5D4E37] active:scale-95 flex items-center justify-center"
+                  className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFDF9] border border-[#D7C9AE] text-[#5B4C3E] active:scale-95 flex items-center justify-center"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold pt-1">
-                <span className="text-[#5A7A3A]">70 標準</span>
-                <span className="px-3 py-1 rounded-full bg-white border border-[#EBE4D8] text-[#5D4E37]">
+                <span className="text-[#3F6523]">70 標準</span>
+                <span className="px-3 py-1 rounded-full bg-[#FFFDF9] border border-[#E7DEC9] text-[#5B4C3E]">
                   警戒線：≥ 100 mg/dL
                 </span>
-                <span className="text-[#C55B75]">≥ 126 糖尿病</span>
+                <span className="text-[#C23B55]">≥ 126 糖尿病</span>
               </div>
             </div>
 
-            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF6EB] border-2 border-[#F6D3AC] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FCECD8] transition-colors">
-              <span className="text-sm font-black text-[#4A3C31] leading-snug">
-                💊 目前有定時服用降血糖藥或胰島素
+            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF4DF] border border-[#F2CB87] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FBE7C3] transition-colors">
+              <span className="text-sm font-bold text-[#2B221B] leading-snug flex items-center gap-2">
+                <Pill className="w-4 h-4 text-[#C46B14] shrink-0" />
+                <span>目前有定時服用降血糖藥或胰島素</span>
               </span>
               <input
                 type="checkbox"
                 checked={inputs.takesGlucoseMeds}
                 onChange={(e) => update('takesGlucoseMeds', e.target.checked)}
-                className="w-5 h-5 accent-[#7BA23F] rounded shrink-0"
+                className="w-5 h-5 accent-[#4E7A2E] rounded shrink-0"
               />
             </label>
           </div>
@@ -548,11 +549,11 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         {/* CARD 5: Lipids (Sweeper Cat Mascot) */}
         {currentStep === 5 && (
           <div className="space-y-5">
-            <div className="text-center pt-1">
-              <h2 className="text-xl sm:text-2xl font-black text-[#3E3228] tracking-tight text-balance">
-                第五步：血管清道夫貓貓 🐱
+            <div className="text-center">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B221B] text-balance">
+                第五步：血管清道夫貓貓
               </h2>
-              <p className="text-sm text-[#6B5A4B] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4C3E] mt-1.5 leading-relaxed">
                 三酸甘油酯是血液多餘油滴，好膽固醇是回收垃圾的清道夫
               </p>
             </div>
@@ -590,15 +591,16 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               />
             </div>
 
-            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF6EB] border-2 border-[#F6D3AC] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FCECD8] transition-colors">
-              <span className="text-sm font-black text-[#4A3C31]">
-                💊 目前有定時服用降血脂藥物
+            <label className="min-h-[54px] p-4 rounded-2xl bg-[#FFF4DF] border border-[#F2CB87] flex items-center justify-between gap-3 cursor-pointer active:bg-[#FBE7C3] transition-colors">
+              <span className="text-sm font-bold text-[#2B221B] flex items-center gap-2">
+                <Pill className="w-4 h-4 text-[#C46B14] shrink-0" />
+                <span>目前有定時服用降血脂藥物</span>
               </span>
               <input
                 type="checkbox"
                 checked={inputs.takesLipidMeds}
                 onChange={(e) => update('takesLipidMeds', e.target.checked)}
-                className="w-5 h-5 accent-[#7BA23F] rounded shrink-0"
+                className="w-5 h-5 accent-[#4E7A2E] rounded shrink-0"
               />
             </label>
 
@@ -607,19 +609,27 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAdvancedInStep5(!showAdvancedInStep5)}
-                className="min-h-[44px] text-sm font-black text-[#5A7A3A] underline underline-offset-4 py-2 text-left"
+                className="min-h-[44px] text-sm font-bold text-[#4E7A2E] hover:text-[#3F6523] py-2 text-left inline-flex items-center gap-1.5"
               >
-                {showAdvancedInStep5
-                  ? '▲ 收合進階生化數值'
-                  : '▼ 選填進階數值（總膽固醇、LDL、HbA1c）'}
+                {showAdvancedInStep5 ? (
+                  <>
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                    <span>收合進階生化數值</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                    <span>選填進階數值（總膽固醇、LDL、HbA1c）</span>
+                  </>
+                )}
               </button>
 
               {showAdvancedInStep5 && (
-                <div className="mt-2 p-4 bg-[#FAF5EE] rounded-2xl border border-[#EBE4D8] grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div className="mt-2 p-4 well-inset rounded-2xl grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div>
                     <label
                       htmlFor="input-tc"
-                      className="text-sm font-bold text-[#3E3228] block mb-1.5"
+                      className="text-sm font-bold text-[#2B221B] block mb-1.5"
                     >
                       總膽固醇 (mg/dL)
                     </label>
@@ -635,13 +645,13 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                           e.target.value ? Number(e.target.value) : undefined
                         )
                       }
-                      className="w-full min-h-[44px] bg-white border-2 border-[#E8E2D5] rounded-xl px-3 py-2 text-base font-mono text-[#3E3228]"
+                      className="w-full min-h-[44px] bg-[#FFFDF9] border border-[#D7C9AE] rounded-xl px-3 py-2 text-base font-clinical text-[#2B221B]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="input-ldl"
-                      className="text-sm font-bold text-[#3E3228] block mb-1.5"
+                      className="text-sm font-bold text-[#2B221B] block mb-1.5"
                     >
                       壞膽固醇 LDL-C
                     </label>
@@ -657,13 +667,13 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                           e.target.value ? Number(e.target.value) : undefined
                         )
                       }
-                      className="w-full min-h-[44px] bg-white border-2 border-[#E8E2D5] rounded-xl px-3 py-2 text-base font-mono text-[#3E3228]"
+                      className="w-full min-h-[44px] bg-[#FFFDF9] border border-[#D7C9AE] rounded-xl px-3 py-2 text-base font-clinical text-[#2B221B]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="input-hba1c"
-                      className="text-sm font-bold text-[#3E3228] block mb-1.5"
+                      className="text-sm font-bold text-[#2B221B] block mb-1.5"
                     >
                       糖化血色素 HbA1c (%)
                     </label>
@@ -677,7 +687,7 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
                       onChange={(e) =>
                         update('hba1c', e.target.value ? Number(e.target.value) : undefined)
                       }
-                      className="w-full min-h-[44px] bg-white border-2 border-[#E8E2D5] rounded-xl px-3 py-2 text-base font-mono text-[#3E3228]"
+                      className="w-full min-h-[44px] bg-[#FFFDF9] border border-[#D7C9AE] rounded-xl px-3 py-2 text-base font-clinical text-[#2B221B]"
                     />
                   </div>
                 </div>
@@ -687,12 +697,12 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
         )}
 
         {/* Footer Navigation Buttons - Full Touch Ergonomics */}
-        <div className="flex items-center justify-between gap-3 mt-7 pt-5 border-t-2 border-[#FAF5EE]">
+        <div className="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-[#EFE7D8]">
           {currentStep > 1 ? (
             <button
               type="button"
               onClick={handlePrev}
-              className="min-h-[48px] px-4 sm:px-5 text-sm sm:text-base font-black text-[#5D4E37] bg-[#FAF5EE] hover:bg-[#F3EFE6] active:scale-[0.98] rounded-2xl border-2 border-[#EBE4D8] transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
+              className="min-h-[48px] px-4 sm:px-5 text-sm sm:text-base font-bold text-[#5B4C3E] bg-[#F4EDE1] hover:bg-[#EAE0CE] active:scale-[0.98] rounded-2xl border border-[#E7DEC9] transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" />
               <span>上一題</span>
@@ -704,10 +714,10 @@ export const QuizCardDeck: React.FC<QuizCardDeckProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="min-h-[48px] flex-1 sm:flex-none px-5 sm:px-7 text-sm sm:text-base font-black text-white bg-[#7BA23F] hover:bg-[#688D32] active:scale-[0.98] rounded-2xl transition-all shadow-xs flex items-center justify-center gap-2 group whitespace-nowrap"
+            className="min-h-[48px] flex-1 sm:flex-none px-5 sm:px-7 text-sm sm:text-base font-bold text-white bg-[#4E7A2E] hover:bg-[#3F6523] active:scale-[0.98] rounded-2xl transition-all shadow-[0_6px_16px_-6px_rgba(78,122,46,0.5)] flex items-center justify-center gap-2 group whitespace-nowrap"
           >
             <span>
-              {currentStep === totalSteps ? '🌸 看我的手帳診斷頁' : '下一題筆記'}
+              {currentStep === totalSteps ? '查看我的手帳診斷頁' : '下一題筆記'}
             </span>
             <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
           </button>

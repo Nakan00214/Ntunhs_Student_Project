@@ -1,25 +1,77 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  /* Kyoto Botanical Techo — Curated Healthcare Design Tokens */
+  --surface-canvas: #F5F0E6;
+  --surface-paper: #FFFDF9;
+  --surface-well: #F4EDE1;
+  --surface-elevated: #FFFFFF;
+
+  --ink-primary: #2B221B;
+  --ink-secondary: #5B4C3E;
+  --ink-muted: #786757;
+
+  --border-subtle: #E7DEC9;
+  --border-strong: #D7C9AE;
+
+  --brand-matcha: #4E7A2E;
+  --brand-matcha-hover: #3F6523;
+  --brand-matcha-tint: #E7F0DC;
+  --brand-matcha-border: #BED4A4;
+
+  --accent-amber: #C46B14;
+  --accent-amber-tint: #FFF4DF;
+  --accent-amber-border: #F2CB87;
+
+  --accent-crimson: #C23B55;
+  --accent-crimson-hover: #A82E46;
+  --accent-crimson-tint: #FDF0F2;
+  --accent-crimson-border: #F0B1BE;
+
+  --shadow-sheet: 0 1px 2px rgba(43, 34, 27, 0.04), 0 12px 30px -16px rgba(43, 34, 27, 0.14);
+  --shadow-pill: 0 2px 8px -2px rgba(78, 122, 46, 0.28);
+  --shadow-inset: inset 0 1px 3px rgba(43, 34, 27, 0.06);
+}
+
 @layer base {
   html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
-  /* Scale root rem smoothly for senior-friendly large text mode */
+  /* Smooth root rem scale for senior-friendly large text mode */
   html.senior-text-mode {
     font-size: 18.5px;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans TC', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #FAF5EE; /* 和紙淡米色 Washi ivory */
-    color: #4A3C31; /* 溫暖栗墨色 Warm Kuriiro */
+    background-color: var(--surface-canvas);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(215, 228, 194, 0.42) 0%, transparent 44%),
+      radial-gradient(circle at 92% 8%, rgba(247, 225, 198, 0.45) 0%, transparent 38%);
+    background-attachment: fixed;
+    color: var(--ink-primary);
     line-height: 1.6;
+  }
+
+  button,
+  a,
+  label[for],
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--brand-matcha);
+    outline-offset: 2px;
   }
 
   /* Keep numeric inputs cleanly centered without browser spin-button offset */
@@ -35,95 +87,84 @@
   }
 }
 
-/* Touch-friendly Kawaii Range Slider for mobile thumbs */
-input[type='range'].kawaii-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 36px;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
+/* Editorial serif display heading for warm Japanese journal voice */
+.font-editorial {
+  font-family: 'Noto Serif TC', 'Noto Sans TC', Georgia, serif;
+  letter-spacing: -0.015em;
 }
 
-input[type='range'].kawaii-slider:focus {
-  outline: none;
+/* Healthcare-grade high-legibility numeric readout (Atkinson Hyperlegible) */
+.font-clinical {
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans TC', ui-monospace, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-input[type='range'].kawaii-slider::-webkit-slider-runnable-track {
-  height: 10px;
-  border-radius: 9999px;
-  background: #E9E0CE;
-  border: 1px solid #DFD3BC;
-}
-
-input[type='range'].kawaii-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  background: #7BA23F;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(62, 50, 40, 0.22);
-  margin-top: -10px;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-input[type='range'].kawaii-slider:active::-webkit-slider-thumb {
-  transform: scale(1.14);
-  background: #688D32;
-}
-
-input[type='range'].kawaii-slider::-moz-range-track {
-  height: 10px;
-  border-radius: 9999px;
-  background: #E9E0CE;
-  border: 1px solid #DFD3BC;
-}
-
-input[type='range'].kawaii-slider::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  background: #7BA23F;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(62, 50, 40, 0.22);
-}
-
-/* Japanese Kawaii Washi Paper & Polka Dots */
+/* Refined Japanese Techo Sheet — tactile book paper with layered warm elevation */
 .techo-paper {
-  background-color: #FFFFFF;
-  background-image: radial-gradient(#F0E5D3 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: var(--surface-paper);
+  box-shadow: var(--shadow-sheet);
 }
 
+/* Signature journal sheet with subtle left notebook binding stitch */
+.journal-sheet {
+  position: relative;
+  background-color: var(--surface-paper);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--shadow-sheet);
+}
+
+.journal-sheet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #7BA23F 0%, #4E7A2E 100%);
+  opacity: 0.72;
+}
+
+/* Recessed warm linen well for measurement inputs */
+.well-inset {
+  background-color: var(--surface-well);
+  border: 1.5px solid #E8DFCE;
+  box-shadow: var(--shadow-inset);
+}
+
+/* Carved Japanese Hanko seal emblem for streak & stamp moments */
+.hanko-seal {
+  position: relative;
+  border: 2px solid #C23B55;
+  box-shadow:
+    inset 0 0 0 2px #FFFDF9,
+    inset 0 0 0 3.5px rgba(194, 59, 85, 0.35),
+    0 4px 12px -4px rgba(194, 59, 85, 0.25);
+}
+
+/* Subtle decorative washi tapes */
 .washi-tape-matcha {
-  background: rgba(142, 178, 126, 0.55);
-  box-shadow: 0 1px 2px rgba(90, 110, 80, 0.1);
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+  background: rgba(114, 155, 76, 0.34);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.75);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.75);
 }
 
 .washi-tape-sakura {
-  background: rgba(244, 167, 185, 0.55);
-  box-shadow: 0 1px 2px rgba(180, 100, 120, 0.1);
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+  background: rgba(218, 128, 148, 0.34);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.75);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.75);
 }
 
 .washi-tape-yamabuki {
-  background: rgba(246, 197, 85, 0.55);
-  box-shadow: 0 1px 2px rgba(180, 140, 50, 0.1);
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+  background: rgba(226, 173, 72, 0.36);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.75);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.75);
 }
 
 .washi-tape-sora {
-  background: rgba(154, 198, 226, 0.55);
-  box-shadow: 0 1px 2px rgba(80, 130, 160, 0.1);
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
+  background: rgba(126, 174, 204, 0.34);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.75);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.75);
 }
 
 /* Japanese Hanko / Kawaii Stamps */
@@ -137,10 +178,66 @@ input[type='range'].kawaii-slider::-moz-range-thumb {
   transform: rotate(-2deg);
   letter-spacing: 0.06em;
   font-weight: 900;
-  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+  box-shadow: 0 2px 6px rgba(43, 34, 27, 0.08);
 }
 
-/* Cute speech bubble tail */
+/* Touch-friendly Range Slider */
+input[type='range'].kawaii-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 38px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input[type='range'].kawaii-slider:focus {
+  outline: none;
+}
+
+input[type='range'].kawaii-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #E7DEC9;
+  border: 1px solid #D7C9AE;
+}
+
+input[type='range'].kawaii-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--brand-matcha);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(43, 34, 27, 0.22);
+  margin-top: -10px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].kawaii-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  background: var(--brand-matcha-hover);
+}
+
+input[type='range'].kawaii-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #E7DEC9;
+  border: 1px solid #D7C9AE;
+}
+
+input[type='range'].kawaii-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--brand-matcha);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(43, 34, 27, 0.22);
+}
+
+/* Speech bubble tail */
 .speech-bubble-bottom {
   position: relative;
 }
@@ -156,19 +253,14 @@ input[type='range'].kawaii-slider::-moz-range-thumb {
   border-top: 6px solid #FFF8EE;
 }
 
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-only {
-    display: block !important;
-  }
-  .print-break-inside-avoid {
-    break-inside: avoid;
-    page-break-inside: avoid;
+/* Respect prefers-reduced-motion per WCAG / UI-UX Pro Max */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

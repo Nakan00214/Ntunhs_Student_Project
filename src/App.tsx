@@ -330,7 +330,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF5EE] text-[#3E3228]">
+    <div className="min-h-screen text-[#2B221B]">
       <TechoHeader
         activeSection={activeSection}
         onChangeSection={(sec) => {
@@ -344,42 +344,17 @@ export default function App() {
         onPrintReport={handleExportMarkdown}
       />
 
-      <main className="no-print">
-        {/* Compact Sub-header Contest & Official Links */}
-        <div className="bg-[#FAF5EE] border-b border-[#EADFC9] py-2 px-3 sm:px-4 text-center text-xs sm:text-sm text-[#7D6B58]">
-          <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-            <span className="font-bold text-[#4B682E]">
-              🌸 2026 全國 AI 專題創意競賽
-            </span>
-            <span className="text-[#C3D899]" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setIsSpecOpen(true)}
-              className="text-[#B84A66] hover:text-[#96364E] underline underline-offset-2 font-bold py-0.5"
-            >
-              專題企劃書
-            </button>
-            <span className="text-[#C3D899]" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setIsGuidelinesOpen(true)}
-              className="text-[#4B682E] hover:text-[#354E1E] underline underline-offset-2 font-bold py-0.5"
-            >
-              衛福部指引標準
-            </button>
-          </div>
-        </div>
-
+      <main>
         {/* Mobile Primary Switcher (Daily Logbook vs Health Checkup Analyzer) */}
-        <div className="md:hidden max-w-3xl mx-auto px-3 pt-3">
-          <div className="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-[#EADFC9] shadow-2xs">
+        <div className="md:hidden max-w-3xl mx-auto px-3 pt-3.5">
+          <div className="grid grid-cols-2 gap-1.5 bg-[#EFE8DA] p-1 rounded-2xl border border-[#E2D6BF]">
             <button
               type="button"
               onClick={() => setActiveSection('logbook')}
-              className={`min-h-[44px] px-3 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`min-h-[44px] px-3 text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeSection === 'logbook'
-                  ? 'bg-[#7BA23F] text-white shadow-2xs'
-                  : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
+                  ? 'bg-[#4E7A2E] text-white shadow-[0_2px_8px_-2px_rgba(78,122,46,0.4)]'
+                  : 'text-[#5B4C3E] hover:bg-[#FFFDF9]/70'
               }`}
             >
               <BookHeart className="w-4 h-4 shrink-0" />
@@ -388,10 +363,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveSection('analyzer')}
-              className={`min-h-[44px] px-3 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`min-h-[44px] px-3 text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeSection === 'analyzer'
-                  ? 'bg-[#7BA23F] text-white shadow-2xs'
-                  : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
+                  ? 'bg-[#4E7A2E] text-white shadow-[0_2px_8px_-2px_rgba(78,122,46,0.4)]'
+                  : 'text-[#5B4C3E] hover:bg-[#FFFDF9]/70'
               }`}
             >
               <ClipboardList className="w-4 h-4 shrink-0" />
@@ -422,14 +397,14 @@ export default function App() {
           <div>
             {/* Analyzer sub-switcher between Quiz Cards and Diagnosis Result */}
             <div className="max-w-2xl mx-auto px-3 sm:px-4 pt-4">
-              <div className="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-[#EADFC9] shadow-2xs">
+              <div className="grid grid-cols-2 gap-1.5 bg-[#EFE8DA] p-1 rounded-2xl border border-[#E2D6BF]">
                 <button
                   type="button"
                   onClick={() => setIsResultView(false)}
-                  className={`min-h-[44px] px-3 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  className={`min-h-[44px] px-3 text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     !isResultView
-                      ? 'bg-[#E89B51] text-white shadow-2xs'
-                      : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
+                      ? 'bg-[#C46B14] text-white shadow-[0_2px_8px_-2px_rgba(196,107,20,0.4)]'
+                      : 'text-[#5B4C3E] hover:bg-[#FFFDF9]/75'
                   }`}
                 >
                   <Bookmark className="w-4 h-4 shrink-0" />
@@ -438,10 +413,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsResultView(true)}
-                  className={`min-h-[44px] px-3 text-sm font-black rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  className={`min-h-[44px] px-3 text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     isResultView
-                      ? 'bg-[#E89B51] text-white shadow-2xs'
-                      : 'text-[#6B5A4B] hover:bg-[#FAF5EE]'
+                      ? 'bg-[#C46B14] text-white shadow-[0_2px_8px_-2px_rgba(196,107,20,0.4)]'
+                      : 'text-[#5B4C3E] hover:bg-[#FFFDF9]/75'
                   }`}
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
@@ -482,25 +457,25 @@ export default function App() {
         )}
 
         {/* Quiet Techo Footer */}
-        <footer className="mt-12 border-t border-[#E8E2D5] bg-[#FAF5EE] py-8 px-4 text-center text-xs sm:text-sm text-[#7D6B58] space-y-3">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-bold text-[#5D4E37]">
-            <span>HealthVibe Ｑ版健康手帳</span>
+        <footer className="mt-14 border-t border-[#E7DEC9] bg-[#FFFDF9]/85 py-8 px-4 text-center text-xs sm:text-sm text-[#786757] space-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold text-[#2B221B]">
+            <span className="font-editorial tracking-tight">HealthVibe Ｑ版健康手帳</span>
             <button
               type="button"
               onClick={() => setIsGuidelinesOpen(true)}
-              className="hover:text-[#3E3228] underline py-1"
+              className="text-[#4E7A2E] hover:text-[#3F6523] underline underline-offset-4 py-1"
             >
               衛福部 2022–2026 指引
             </button>
             <button
               type="button"
               onClick={() => setIsSpecOpen(true)}
-              className="hover:text-[#3E3228] underline py-1"
+              className="text-[#4E7A2E] hover:text-[#3F6523] underline underline-offset-4 py-1"
             >
               專題說明書
             </button>
           </div>
-          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#8A7968]">
+          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#786757]">
             依據衛生福利部國民健康署《代謝症候群防治計畫照護手冊》、2022 台灣高血壓治療指引及國民營養健康調查研發。
             所有紀錄安全保存於本機瀏覽器（可隨時匯出備份檔），僅供自我健康管理與回診參考，醫療診斷請依專科醫師指示。
           </p>
