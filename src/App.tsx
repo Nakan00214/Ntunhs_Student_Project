@@ -30,8 +30,11 @@ import { TechoResultView } from './components/TechoResultView';
 import { QuickPresetModal } from './components/QuickPresetModal';
 import { OfficialHpaModal } from './components/OfficialHpaModal';
 import { ProjectSpecModal } from './components/ProjectSpecModal';
-import { PrintableHealthReport } from './components/PrintableHealthReport';
-import { PrintableLogbookReport } from './components/PrintableLogbookReport';
+import { MarkdownExportModal } from './components/MarkdownExportModal';
+import {
+  generateHealthReportMarkdown,
+  generateLogbookMarkdown,
+} from './utils/markdownReportExporter';
 import { MascotType } from './components/ChibiMascot';
 import { BookHeart, ClipboardList, Bookmark, Sparkles } from 'lucide-react';
 
@@ -289,8 +292,41 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handlePrint = () => {
-    window.print();
+  const [mdExportState, setMdExportState] = useState<{
+    isOpen: boolean;
+    title: string;
+    filename: string;
+    content: string;
+  }>({
+    isOpen: false,
+    title: '',
+    filename: '',
+    content: '',
+  });
+
+  const handleExportMarkdown = () => {
+    if (activeSection === 'logbook') {
+      const { filename, content } = generateLogbookMarkdown(logs, logbookStats);
+      setMdExportState({
+        isOpen: true,
+        title: '匯出血糖血壓回診紀錄 (.md)',
+        filename,
+        content,
+      });
+    } else {
+      const { filename, content } = generateHealthReportMarkdown(
+        inputs,
+        metabolicResult,
+        metrics,
+        effectivePrescription
+      );
+      setMdExportState({
+        isOpen: true,
+        title: '匯出健檢紅字評估處方 (.md)',
+        filename,
+        content,
+      });
+    }
   };
 
   return (
@@ -305,7 +341,7 @@ export default function App() {
         onToggleSeniorMode={() => setSeniorMode(!seniorMode)}
         onOpenPresets={() => setIsPresetsOpen(true)}
         onOpenGuidelines={() => setIsGuidelinesOpen(true)}
-        onPrintReport={handlePrint}
+        onPrintReport={handleExportMarkdown}
       />
 
       <main className="no-print">
@@ -376,7 +412,7 @@ export default function App() {
             onDeleteLog={handleDeleteLog}
             onLoadSampleSixDays={handleLoadSampleSixDays}
             onImportLogs={handleImportLogs}
-            onPrintLogbook={handlePrint}
+            onPrintLogbook={handleExportMarkdown}
             onOpenEncouragementCard={handleOpenEncouragementCard}
           />
         )}
@@ -438,7 +474,7 @@ export default function App() {
                   setIsResultView(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                onPrintReport={handlePrint}
+                onPrintReport={handleExportMarkdown}
                 onOpenGuidelines={() => setIsGuidelinesOpen(true)}
               />
             )}
@@ -508,17 +544,14 @@ export default function App() {
         onClose={() => setIsSpecOpen(false)}
       />
 
-      {/* Context-Aware Printable Report */}
-      {activeSection === 'logbook' ? (
-        <PrintableLogbookReport logs={logs} stats={logbookStats} />
-      ) : (
-        <PrintableHealthReport
-          inputs={inputs}
-          result={metabolicResult}
-          metrics={metrics}
-          prescription={effectivePrescription}
-        />
-      )}
+      {/* Context-Aware UTF-8 Markdown Report Export Modal */}
+      <MarkdownExportModal
+        isOpen={mdExportState.isOpen}
+        title={mdExportState.title}
+        filename={mdExportState.filename}
+        content={mdExportState.content}
+        onClose={() => setMdExportState((prev) => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 }

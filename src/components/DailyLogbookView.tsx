@@ -24,7 +24,6 @@ import {
   Download,
   Upload,
   Sparkles,
-  Printer,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -1208,8 +1207,8 @@ export const DailyLogbookView: React.FC<DailyLogbookViewProps> = ({
                 onClick={onPrintLogbook}
                 className="min-h-[44px] px-4 text-sm font-black text-white bg-[#E08A9E] hover:bg-[#CE758A] rounded-xl flex items-center gap-1.5"
               >
-                <Printer className="w-4 h-4" />
-                <span>列印回診紀錄表</span>
+                <Download className="w-4 h-4" />
+                <span>匯出 MD 回診紀錄表</span>
               </button>
               <button
                 type="button"

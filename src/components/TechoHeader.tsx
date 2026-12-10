@@ -1,5 +1,5 @@
 import React from 'react';
-import { Printer, Sparkles, Type, FileText, BookHeart, ClipboardList } from 'lucide-react';
+import { FileDown, Sparkles, Type, FileText, BookHeart, ClipboardList } from 'lucide-react';
 
 export type MainSection = 'logbook' | 'analyzer';
 
@@ -112,15 +112,16 @@ export const TechoHeader: React.FC<TechoHeaderProps> = ({
             <span>衛福部標準</span>
           </button>
 
-          {/* Print Report */}
+          {/* Export Markdown Report */}
           <button
             type="button"
             onClick={onPrintReport}
-            aria-label="列印回診表"
+            title="匯出 Markdown (.md) 回診報告"
+            aria-label="匯出 Markdown 回診報告"
             className="min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] sm:px-3.5 text-sm font-black text-white bg-[#E08A9E] hover:bg-[#CE758A] rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-2xs whitespace-nowrap"
           >
-            <Printer className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">列印</span>
+            <FileDown className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">匯出 MD</span>
           </button>
         </div>
       </div>

@@ -9,7 +9,7 @@ import {
 import { calculateBMI } from '../utils/healthCalculator';
 import { MealSlotKey, pickNextMealSwap } from '../constants/mealSwapsBank';
 import { ChibiMascot } from './ChibiMascot';
-import { Stethoscope, Printer, RotateCcw, RefreshCw } from 'lucide-react';
+import { Stethoscope, FileDown, RotateCcw, RefreshCw } from 'lucide-react';
 
 interface TechoResultViewProps {
   inputs: HealthInputs;
@@ -529,7 +529,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
             <span className="text-sm font-black text-[#3E3228]">
               點擊日期蓋上肉球章（已打卡 {completedCount} / 7 天）
             </span>
-            <span className="text-xs text-[#7D6B58]">列印後也可紙本手填帶至診所</span>
+            <span className="text-xs text-[#7D6B58]">匯出 MD 檔保存或帶至診所超方便</span>
           </div>
           <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 text-center">
             {weekDays.map((day, i) => {
@@ -586,8 +586,8 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
             onClick={onPrintReport}
             className="min-h-[48px] px-5 text-sm font-black text-white bg-[#7BA23F] hover:bg-[#688D32] active:scale-[0.98] rounded-2xl transition-all flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap"
           >
-            <Printer className="w-4 h-4 shrink-0" />
-            <span>列印生活手帳</span>
+            <FileDown className="w-4 h-4 shrink-0" />
+            <span>匯出 MD 生活手帳</span>
           </button>
         </div>
       </div>
