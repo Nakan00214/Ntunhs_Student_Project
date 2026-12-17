@@ -34,6 +34,7 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
+      // Fallback copy via temporary textarea
       const ta = document.createElement('textarea');
       ta.value = content;
       ta.style.position = 'fixed';
@@ -49,26 +50,26 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#0D1638]/80 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#111827]/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="journal-sheet rounded-t-2xl sm:rounded-xl max-w-2xl w-full p-4 sm:p-6 max-h-[90vh] flex flex-col gap-3.5"
+        className="bg-[#FFFFFF] rounded-t-3xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 border-t sm:border border-[#CBD5E1] shadow-2xl techo-paper max-h-[90vh] flex flex-col gap-3.5"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-10 h-1.5 bg-[#789CFA] rounded-full mx-auto sm:hidden shrink-0" />
+        <div className="w-10 h-1.5 bg-[#94A3B8] rounded-full mx-auto sm:hidden shrink-0" />
 
         {/* Header */}
-        <div className="flex items-start justify-between gap-2 pb-2.5 border-b-2 border-[#4A6BD4] shrink-0">
+        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#E2E8F0] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-md rpg-btn-crimson flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#B91C1C] text-white flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-editorial text-base sm:text-lg font-bold text-[#FFD859] truncate">
+              <h2 className="font-editorial text-base sm:text-lg font-bold text-[#111827] truncate">
                 {title}
               </h2>
-              <div className="text-xs font-clinical text-[#C2D3FA] truncate">
+              <div className="text-xs font-clinical text-[#4B5563] truncate">
                 {filename}（UTF-8 Markdown，中文不亂碼、不跑版）
               </div>
             </div>
@@ -77,7 +78,7 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="關閉匯出視窗"
-            className="min-w-[40px] min-h-[40px] -mr-1 rounded-md text-[#C2D3FA] hover:text-[#FFF7DF] hover:bg-[#3B5FD1] flex items-center justify-center shrink-0"
+            className="min-w-[40px] min-h-[40px] -mr-1 rounded-xl text-[#4B5563] hover:text-[#111827] hover:bg-[#F1F5F9] flex items-center justify-center shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,12 +89,12 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
           <button
             type="button"
             onClick={handleDownload}
-            className="flex-1 min-h-[46px] px-4 py-2.5 text-sm sm:text-base font-editorial font-bold text-white rpg-btn-emerald rounded-md flex items-center justify-center gap-2 whitespace-nowrap"
+            className="flex-1 min-h-[46px] px-4 py-2.5 text-sm sm:text-base font-bold text-white bg-[#166534] hover:bg-[#14532D] active:scale-[0.98] rounded-2xl flex items-center justify-center gap-2 shadow-[0_6px_16px_-6px_rgba(78,122,46,0.5)] whitespace-nowrap"
           >
             {downloaded ? (
               <>
                 <Check className="w-4 h-4 shrink-0" />
-                <span>已下載 .md 卷軸！</span>
+                <span>已下載 .md 檔案！</span>
               </>
             ) : (
               <>
@@ -106,12 +107,12 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="flex-1 min-h-[46px] px-4 py-2.5 text-sm sm:text-base font-bold text-[#E8F0FF] bg-[#2D4AA8] hover:bg-[#3B5FD1] border-2 border-[#6B90F5] active:translate-y-0.5 rounded-md flex items-center justify-center gap-2 whitespace-nowrap"
+            className="flex-1 min-h-[46px] px-4 py-2.5 text-sm sm:text-base font-bold text-[#374151] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] active:scale-[0.98] rounded-2xl flex items-center justify-center gap-2 whitespace-nowrap"
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 text-[#6CF0AD] shrink-0" />
-                <span className="text-[#6CF0AD]">已複製全文！</span>
+                <Check className="w-4 h-4 text-[#14532D] shrink-0" />
+                <span className="text-[#14532D]">已複製全文！</span>
               </>
             ) : (
               <>
@@ -123,13 +124,13 @@ export const MarkdownExportModal: React.FC<MarkdownExportModalProps> = ({
         </div>
 
         {/* Live Markdown Preview */}
-        <div className="flex-1 min-h-0 overflow-y-auto rounded-lg well-inset p-3.5 sm:p-4">
-          <pre className="text-xs sm:text-sm font-mono text-[#F8F3E6] whitespace-pre-wrap break-words leading-relaxed">
+        <div className="flex-1 min-h-0 overflow-y-auto rounded-2xl well-inset p-3.5 sm:p-4">
+          <pre className="text-xs sm:text-sm font-mono text-[#111827] whitespace-pre-wrap break-words leading-relaxed">
             {content}
           </pre>
         </div>
 
-        <div className="text-xs text-[#C2D3FA] shrink-0">
+        <div className="text-xs text-[#4B5563] shrink-0">
           支援直接用記事本、VS Code、Notion、HackMD、Word 或瀏覽器開啟列印，避免 PDF 中文亂碼或表格斷頁。
         </div>
       </div>

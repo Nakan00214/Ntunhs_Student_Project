@@ -36,7 +36,7 @@ import {
   generateLogbookMarkdown,
 } from './utils/markdownReportExporter';
 import { MascotType } from './components/ChibiMascot';
-import { BookHeart, ClipboardList, Bookmark, Sparkles } from 'lucide-react';
+import { PenLine, BookOpen, ClipboardList, Bookmark, Sparkles } from 'lucide-react';
 
 const STORAGE_LOGS_KEY = 'healthvibe_daily_logs_v1';
 const STORAGE_SEEN_IDS_KEY = 'healthvibe_seen_encouragement_ids_v1';
@@ -330,51 +330,43 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-[#F8F3E6]">
+    <div className="min-h-screen text-[#111827]">
       <TechoHeader
         activeSection={activeSection}
-        onChangeSection={(sec) => {
-          setActiveSection(sec);
+        activeLogbookTab={logbookSubTab}
+        logCount={logs.length}
+        onSelectRecord={() => {
+          setActiveSection('logbook');
+          setLogbookSubTab('record');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectHistory={() => {
+          setActiveSection('logbook');
+          setLogbookSubTab('history');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectRewards={() => {
+          setActiveSection('logbook');
+          setLogbookSubTab('rewards');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectAnalyzer={() => {
+          setActiveSection('analyzer');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         seniorMode={seniorMode}
         onToggleSeniorMode={() => setSeniorMode(!seniorMode)}
+        onLoadSampleSixDays={() => {
+          handleLoadSampleSixDays();
+          setActiveSection('logbook');
+        }}
         onOpenPresets={() => setIsPresetsOpen(true)}
         onOpenGuidelines={() => setIsGuidelinesOpen(true)}
+        onOpenSpec={() => setIsSpecOpen(true)}
         onPrintReport={handleExportMarkdown}
       />
 
-      <main>
-        {/* Mobile Primary Switcher (Daily Logbook vs Health Checkup Analyzer) */}
-        <div className="md:hidden max-w-3xl mx-auto px-3 pt-3.5">
-          <div className="grid grid-cols-2 gap-1.5 bg-[#192B69] p-1.5 rounded-lg border-2 border-[#6185ED] shadow-[3px_3px_0_#121D4A]">
-            <button
-              type="button"
-              onClick={() => setActiveSection('logbook')}
-              className={`min-h-[44px] px-2.5 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                activeSection === 'logbook'
-                  ? 'rpg-btn-emerald text-white'
-                  : 'text-[#E8F0FF] hover:bg-[#3150B5]'
-              }`}
-            >
-              <BookHeart className="w-4 h-4 shrink-0" />
-              <span>每日血糖血壓本</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveSection('analyzer')}
-              className={`min-h-[44px] px-2.5 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                activeSection === 'analyzer'
-                  ? 'rpg-btn-emerald text-white'
-                  : 'text-[#E8F0FF] hover:bg-[#3150B5]'
-              }`}
-            >
-              <ClipboardList className="w-4 h-4 shrink-0" />
-              <span>健檢紅字解析</span>
-            </button>
-          </div>
-        </div>
-
+      <main className="pb-24 md:pb-8">
         {/* Section 1: Daily Glucose & BP Logbook (Default Home) */}
         {activeSection === 'logbook' && (
           <DailyLogbookView
@@ -397,14 +389,14 @@ export default function App() {
           <div>
             {/* Analyzer sub-switcher between Quiz Cards and Diagnosis Result */}
             <div className="max-w-2xl mx-auto px-3 sm:px-4 pt-4">
-              <div className="grid grid-cols-2 gap-1.5 bg-[#192B69] p-1.5 rounded-lg border-2 border-[#6185ED] shadow-[3px_3px_0_#121D4A]">
+              <div className="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-[#CBD5E1]">
                 <button
                   type="button"
                   onClick={() => setIsResultView(false)}
-                  className={`min-h-[44px] px-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  className={`min-h-[48px] px-3 text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     !isResultView
-                      ? 'rpg-btn-gold'
-                      : 'text-[#E8F0FF] hover:bg-[#3150B5]'
+                      ? 'bg-[#166534] text-white'
+                      : 'text-[#374151] hover:bg-[#F3F5F3]'
                   }`}
                 >
                   <Bookmark className="w-4 h-4 shrink-0" />
@@ -413,10 +405,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsResultView(true)}
-                  className={`min-h-[44px] px-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                  className={`min-h-[48px] px-3 text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     isResultView
-                      ? 'rpg-btn-gold'
-                      : 'text-[#E8F0FF] hover:bg-[#3150B5]'
+                      ? 'bg-[#166534] text-white'
+                      : 'text-[#374151] hover:bg-[#F3F5F3]'
                   }`}
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
@@ -456,31 +448,89 @@ export default function App() {
           </div>
         )}
 
-        {/* Quiet 16-Bit Tavern Footer */}
-        <footer className="mt-14 border-t-2 border-[#4F72DB] bg-[#20357D]/90 py-8 px-4 text-center text-xs sm:text-sm text-[#C2D3FA] space-y-3">
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold text-[#FFF7DF]">
-            <span className="font-pixel text-[#FFD859] tracking-wide">HealthVibe RPG 公會</span>
+        {/* Quiet High-Contrast Footer */}
+        <footer className="mt-10 border-t-2 border-[#E2E8F0] bg-white py-6 px-4 text-center text-xs sm:text-sm text-[#4B5563] space-y-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold text-[#111827]">
+            <span>HealthVibe 健康本</span>
             <button
               type="button"
               onClick={() => setIsGuidelinesOpen(true)}
-              className="text-[#6CE4FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
+              className="text-[#166534] underline underline-offset-4 py-1"
             >
               衛福部 2022–2026 指引
             </button>
             <button
               type="button"
               onClick={() => setIsSpecOpen(true)}
-              className="text-[#6CE4FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
+              className="text-[#166534] underline underline-offset-4 py-1"
             >
               專題說明書
             </button>
           </div>
-          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#C2D3FA]">
-            依據衛生福利部國民健康署《代謝症候群防治計畫照護手冊》、2022 台灣高血壓治療指引及國民營養健康調查研發。
-            所有紀錄安全保存於本機瀏覽器（可隨時匯出備份檔），僅供自我健康管理與回診參考，醫療診斷請依專科醫師指示。
+          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#4B5563]">
+            依據衛生福利部國民健康署《代謝症候群防治計畫照護手冊》與 2022 台灣高血壓治療指引製作。
+            所有紀錄安全保存於本機瀏覽器，僅供自我健康管理與回診參考，醫療診斷請依專科醫師指示。
           </p>
         </footer>
       </main>
+
+      {/* Fixed Mobile Bottom Navigation Bar (3 Large Clear Senior Tabs) */}
+      <nav
+        aria-label="手機底部主導覽"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-[#CBD5E1] shadow-[0_-4px_12px_rgba(15,23,42,0.08)]"
+      >
+        <div className="grid grid-cols-3 max-w-lg mx-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('logbook');
+              setLogbookSubTab('record');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`min-h-[64px] py-2 px-1 flex flex-col items-center justify-center gap-0.5 font-bold text-sm transition-colors ${
+              activeSection === 'logbook' && logbookSubTab === 'record'
+                ? 'text-[#166534] bg-[#ECFDF5] border-t-4 border-[#166534]'
+                : 'text-[#4B5563] border-t-4 border-transparent'
+            }`}
+          >
+            <PenLine className="w-5 h-5 shrink-0" />
+            <span>今日打卡</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('logbook');
+              setLogbookSubTab('history');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`min-h-[64px] py-2 px-1 flex flex-col items-center justify-center gap-0.5 font-bold text-sm transition-colors ${
+              activeSection === 'logbook' && logbookSubTab !== 'record'
+                ? 'text-[#166534] bg-[#ECFDF5] border-t-4 border-[#166534]'
+                : 'text-[#4B5563] border-t-4 border-transparent'
+            }`}
+          >
+            <BookOpen className="w-5 h-5 shrink-0" />
+            <span>紀錄本{logs.length > 0 ? `(${logs.length})` : ''}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveSection('analyzer');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`min-h-[64px] py-2 px-1 flex flex-col items-center justify-center gap-0.5 font-bold text-sm transition-colors ${
+              activeSection === 'analyzer'
+                ? 'text-[#166534] bg-[#ECFDF5] border-t-4 border-[#166534]'
+                : 'text-[#4B5563] border-t-4 border-transparent'
+            }`}
+          >
+            <ClipboardList className="w-5 h-5 shrink-0" />
+            <span>紅字解析</span>
+          </button>
+        </div>
+      </nav>
 
       {/* Celebration Modal with Stamp Animation & Personalized Cheer */}
       <CelebrationModal

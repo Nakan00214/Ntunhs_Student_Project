@@ -23,10 +23,10 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
 }) => {
   return (
     <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 my-2 select-none">
-      {/* 16-Bit RPG Party Companion Portrait Frame */}
+      {/* Mascot Avatar Frame */}
       <div
         style={{ width: size, height: size }}
-        className="relative shrink-0 flex items-center justify-center p-2 rounded-lg bg-[#243C8C] border-2 border-[#FFD859] shadow-[inset_0_0_0_2px_#172761,3px_3px_0_#121D4A] hover:scale-105 transition-transform"
+        className="relative shrink-0 flex items-center justify-center p-2 rounded-3xl bg-[#F8FAF8] border-2 border-[#CBD5E1] shadow-xs hover:scale-105 transition-transform"
       >
         {/* Render SVG based on type */}
         {type === 'shiba_scale' && (
@@ -40,7 +40,7 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
             {/* Shiba Head */}
             <circle cx="50" cy="52" r="32" fill="#E89B51" stroke="#3E3024" strokeWidth="2.5" />
             {/* White Muzzle & Cheeks */}
-            <path d="M 28 62 C 28 48, 72 48, 72 62 C 72 74, 28 74, 28 62 Z" fill="#FFFDF9" />
+            <path d="M 28 62 C 28 48, 72 48, 72 62 C 72 74, 28 74, 28 62 Z" fill="#FFFFFF" />
             {/* Eyes */}
             {mood === 'happy' ? (
               <>
@@ -62,8 +62,8 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
               </>
             )}
             {/* Pink Blush Cheeks */}
-            <ellipse cx="33" cy="56" rx="5" ry="3" fill="#F4A7B9" opacity="0.8" />
-            <ellipse cx="67" cy="56" rx="5" ry="3" fill="#F4A7B9" opacity="0.8" />
+            <ellipse cx="33" cy="56" rx="5" ry="3" fill="#FCA5A5" opacity="0.8" />
+            <ellipse cx="67" cy="56" rx="5" ry="3" fill="#FCA5A5" opacity="0.8" />
             {/* Black Nose */}
             <polygon points="50,56 46,52 54,52" fill="#3E3024" />
             {/* Cute Smile / W mouth */}
@@ -101,8 +101,8 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
               </>
             )}
             {/* Blushing Cheeks */}
-            <ellipse cx="32" cy="52" rx="5" ry="3" fill="#F4A7B9" opacity="0.8" />
-            <ellipse cx="68" cy="52" rx="5" ry="3" fill="#F4A7B9" opacity="0.8" />
+            <ellipse cx="32" cy="52" rx="5" ry="3" fill="#FCA5A5" opacity="0.8" />
+            <ellipse cx="68" cy="52" rx="5" ry="3" fill="#FCA5A5" opacity="0.8" />
             {/* Mouth */}
             <path d="M 47 52 Q 50 56 53 52" fill="none" stroke="#3E3024" strokeWidth="2" strokeLinecap="round" />
             {/* Little Umeboshi Plum Hat */}
@@ -161,8 +161,8 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
             {/* Cat Ears */}
             <polygon points="24,35 32,16 44,28" fill="#FFFFFF" stroke="#3E3024" strokeWidth="2.5" />
             <polygon points="76,35 68,16 56,28" fill="#FFFFFF" stroke="#3E3024" strokeWidth="2.5" />
-            <polygon points="27,32 33,20 40,28" fill="#F4A7B9" />
-            <polygon points="73,32 67,20 60,28" fill="#F4A7B9" />
+            <polygon points="27,32 33,20 40,28" fill="#FCA5A5" />
+            <polygon points="73,32 67,20 60,28" fill="#FCA5A5" />
             {/* Cat Head */}
             <circle cx="50" cy="52" r="30" fill="#FFFFFF" stroke="#3E3024" strokeWidth="2.5" />
             {/* Green Patrol Cap */}
@@ -176,8 +176,8 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
             <line x1="78" y1="52" x2="70" y2="52" stroke="#3E3024" strokeWidth="1.5" />
             <line x1="78" y1="56" x2="70" y2="58" stroke="#3E3024" strokeWidth="1.5" />
             {/* Cheeks */}
-            <ellipse cx="32" cy="54" rx="4" ry="2.5" fill="#F4A7B9" opacity="0.8" />
-            <ellipse cx="68" cy="54" rx="4" ry="2.5" fill="#F4A7B9" opacity="0.8" />
+            <ellipse cx="32" cy="54" rx="4" ry="2.5" fill="#FCA5A5" opacity="0.8" />
+            <ellipse cx="68" cy="54" rx="4" ry="2.5" fill="#FCA5A5" opacity="0.8" />
             {/* Cute Cat Mouth */}
             <path d="M 46 54 Q 50 56 50 53 Q 50 56 54 54" fill="none" stroke="#3E3024" strokeWidth="2" strokeLinecap="round" />
             {/* Broom Stick */}
@@ -193,7 +193,7 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
             <polygon points="74,38 68,18 55,30" fill="#E89B51" stroke="#3E3024" strokeWidth="2.5" />
             {/* Shiba Head */}
             <circle cx="50" cy="52" r="30" fill="#E89B51" stroke="#3E3024" strokeWidth="2.5" />
-            <path d="M 30 62 C 30 50, 70 50, 70 62 C 70 72, 30 72, 30 62 Z" fill="#FFFDF9" />
+            <path d="M 30 62 C 30 50, 70 50, 70 62 C 70 72, 30 72, 30 62 Z" fill="#FFFFFF" />
             {/* Round Glasses */}
             <circle cx="40" cy="46" r="7" fill="none" stroke="#3E3024" strokeWidth="2" />
             <circle cx="60" cy="46" r="7" fill="none" stroke="#3E3024" strokeWidth="2" />
@@ -202,8 +202,8 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
             <circle cx="40" cy="46" r="2.5" fill="#3E3024" />
             <circle cx="60" cy="46" r="2.5" fill="#3E3024" />
             {/* Blush */}
-            <ellipse cx="32" cy="56" rx="4" ry="2.5" fill="#F4A7B9" opacity="0.8" />
-            <ellipse cx="68" cy="56" rx="4" ry="2.5" fill="#F4A7B9" opacity="0.8" />
+            <ellipse cx="32" cy="56" rx="4" ry="2.5" fill="#FCA5A5" opacity="0.8" />
+            <ellipse cx="68" cy="56" rx="4" ry="2.5" fill="#FCA5A5" opacity="0.8" />
             {/* Stethoscope around neck */}
             <path d="M 36 78 C 36 88, 64 88, 64 78" fill="none" stroke="#0284C7" strokeWidth="3" />
             <circle cx="50" cy="88" r="4" fill="#94A3B8" stroke="#3E3024" strokeWidth="1.5" />
@@ -211,12 +211,11 @@ export const ChibiMascot: React.FC<ChibiMascotProps> = ({
         )}
       </div>
 
-      {/* 16-Bit RPG Companion Dialogue Window */}
+      {/* Cute Japanese Speech Bubble */}
       {comment && (
-        <div className="w-full sm:w-auto flex-1 bg-[#1E3278] border-2 border-[#789CFA] p-3.5 sm:p-4 rounded-lg text-sm text-[#F8F3E6] shadow-[inset_0_0_0_1px_#16265E,2px_2px_0_#121D4A] leading-relaxed relative">
-          <div className="font-editorial text-[#FFD859] text-xs sm:text-sm mb-1 flex items-center gap-1.5">
-            <span className="rpg-cursor text-[#44F09A]">▶</span>
-            <span>公會夥伴叮嚀：</span>
+        <div className="w-full sm:w-auto flex-1 bg-[#F8FAF8] border border-[#CBD5E1] p-3.5 sm:p-4 rounded-2xl text-sm text-[#1F2937] shadow-2xs leading-relaxed relative">
+          <div className="font-bold text-[#B45309] text-xs sm:text-sm mb-1 flex items-center gap-1">
+            <span>💬 小夥伴叮嚀：</span>
           </div>
           {comment}
         </div>

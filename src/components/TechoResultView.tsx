@@ -137,7 +137,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
     setCheckedDays((prev) => prev.map((v, i) => (i === idx ? !v : v)));
   };
 
-  // SVG Radar Coordinates for 5 axes
+  // SVG Radar Coordinates for 5 axes with generous label space on mobile
   const size = 340;
   const center = size / 2;
   const radius = 98;
@@ -164,50 +164,50 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-6 sm:space-y-8">
-      {/* Top Guild Appraisal Card */}
-      <div className="journal-sheet rounded-xl p-5 sm:p-8 overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b-2 border-[#4A6BD4]">
+      {/* Top Header Card (Techo Cover) */}
+      <div className="journal-sheet rounded-3xl p-5 sm:p-8 overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-[#E2E8F0]">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#C2D3FA]">
-              <span className="inline-flex items-center gap-1 font-bold text-[#FFE599] bg-[#6B4913] px-2.5 py-0.5 rounded-sm border border-[#FFD859]">
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#4B5563]">
+              <span className="inline-flex items-center gap-1 font-bold text-[#166534] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#86EFAC]">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>公會體質鑑定書</span>
+                <span>生活健康診斷卡</span>
               </span>
               <span>
                 {inputs.gender === 'male' ? '男性' : '女性'} · {inputs.age} 歲 · BMI{' '}
-                <span className="font-clinical font-bold text-[#FFF7DF]">{bmiInfo.bmi}</span>
+                <span className="font-clinical font-bold text-[#111827]">{bmiInfo.bmi}</span>
               </span>
             </div>
-            <h1 className="font-editorial text-xl sm:text-3xl font-bold text-[#FFF7DF] leading-snug text-balance">
+            <h1 className="font-editorial text-xl sm:text-3xl font-bold text-[#111827] leading-snug text-balance">
               {result.overallStatusTitle}
             </h1>
-            <p className="text-sm sm:text-base text-[#E8F0FF] max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#374151] max-w-xl leading-relaxed">
               {result.overallSummary}
             </p>
           </div>
 
-          {/* 16-Bit RPG Rank Stamp */}
-          <div className="shrink-0 flex flex-col items-center sm:items-end gap-2 bg-[#1E3278] sm:bg-transparent p-3.5 sm:p-0 rounded-lg border border-[#5377E0] sm:border-0">
+          {/* Japanese Hanko Seal Stamp */}
+          <div className="shrink-0 flex flex-col items-center sm:items-end gap-2 bg-[#F1F5F9] sm:bg-transparent p-3.5 sm:p-0 rounded-2xl">
             <div
               className={`kawaii-stamp px-4 py-2 text-xs sm:text-sm whitespace-nowrap ${
                 result.overallStatus === 'normal'
-                  ? 'border-[#44F09A] text-[#6CF0AD] bg-[#145941]'
+                  ? 'border-[#166534] text-[#14532D] bg-[#DCFCE7]/80'
                   : result.overallStatus === 'warning'
-                  ? 'border-[#FFD859] text-[#FFE599] bg-[#664512]'
-                  : 'border-[#FF6B8B] text-[#FF9FB0] bg-[#6B1D3B]'
+                  ? 'border-[#B45309] text-[#92400E] bg-[#FFFBEB]'
+                  : 'border-[#B91C1C] text-[#991B1B] bg-[#FEF2F2]'
               }`}
             >
-              {result.overallStatus === 'normal' && 'RANK S・體質全綠通關'}
-              {result.overallStatus === 'warning' && 'CAUTION・黃金逆轉期'}
-              {result.overallStatus === 'danger' && 'BOSS ALERT・代謝症候群'}
+              {result.overallStatus === 'normal' && '大へんよくできました'}
+              {result.overallStatus === 'warning' && '前期注意・逆轉期'}
+              {result.overallStatus === 'danger' && '要再検査・代謝症候群'}
             </div>
-            <div className="text-xs sm:text-sm font-clinical font-bold text-[#E8F0FF] whitespace-nowrap">
+            <div className="text-xs sm:text-sm font-clinical font-bold text-[#374151] whitespace-nowrap">
               國健署指標：{result.criteriaMetCount} / 5 項
             </div>
           </div>
         </div>
 
-        {/* Doctor Shiba Companion Dialogue */}
+        {/* Doctor Shiba Mascot Commentary */}
         <div className="pt-5">
           <ChibiMascot
             type="doctor_shiba"
@@ -220,15 +220,15 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
             }
             comment={
               result.isDiagnosed
-                ? `「柴犬公會醫師報告：目前觸發 ${result.criteriaMetCount} 項代謝症候群警戒。國健署統計顯示，從減醣控油與每週快走 150 分鐘做起，超過五成能在 1～2 年內逆轉回綠！建議 1 個月內至家醫科或新陳代謝科諮詢收案唷！」`
+                ? `「柴犬小醫師報告：目前符合 ${result.criteriaMetCount} 項代謝症候群指標。國健署統計顯示，從減醣控油與每週快走 150 分鐘做起，超過五成能在 1～2 年內重獲健康！建議 1 個月內至家醫科或新陳代謝科諮詢收案唷！」`
                 : result.criteriaMetCount > 0
-                ? `「柴犬公會醫師報告：目前有 ${result.criteriaMetCount} 項邊緣指標正在閃黃燈。現在正是『生活型態黃金逆轉期』，少喝含糖飲、飯後散步，就能迅速回復全綠狀態！」`
-                : `「太強啦！各項體檢數值全數達標通關！柴犬小醫師頒發最高榮譽的星光合格印記，請繼續保持規律運動與酒館補血便當唷！」`
+                ? `「柴犬小醫師報告：目前有 ${result.criteriaMetCount} 項邊緣指標在提醒我們。現在正是『生活型態黃金逆轉期』，少喝含糖飲、飯後散步，很容易就能回到全綠達標唷！」`
+                : `「太厲害啦！各項體檢指標全數合格維持！柴犬小醫師為您蓋上最高榮譽的櫻花合格大章，請繼續保持規律運動與美味元氣便當唷！」`
             }
           />
         </div>
 
-        {/* 5 Criteria RPG Attribute Tiles */}
+        {/* 5 Criteria Stamp Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 pt-5">
           {radarData.map((pt, idx) => {
             const isDanger = pt.status === 'danger';
@@ -236,31 +236,31 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
             return (
               <div
                 key={pt.shortAxis}
-                className={`p-3.5 rounded-lg border-2 text-center transition-all ${
+                className={`p-3.5 rounded-2xl border text-center transition-all ${
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   isDanger
-                    ? 'bg-[#5E1A35] border-[#FF6B8B] text-[#FF9FB0]'
-                    : 'bg-[#213782] border-[#5B7EE6] text-[#FFF7DF]'
+                    ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#991B1B]'
+                    : 'bg-[#F1F5F9]/85 border-[#CBD5E1] text-[#111827]'
                 }`}
               >
                 <div className="flex sm:flex-col items-center justify-center gap-1.5 sm:gap-1 mb-1">
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      isDanger ? 'text-[#FF6B8B]' : 'text-[#44F09A]'
+                      isDanger ? 'text-[#B91C1C]' : 'text-[#166534]'
                     }`}
                   />
-                  <span className="text-xs sm:text-sm text-[#E8F0FF] font-bold">
+                  <span className="text-xs sm:text-sm text-[#374151] font-bold">
                     {pt.shortAxis}
                   </span>
                 </div>
-                <div className="font-clinical text-lg font-bold text-[#FFF7DF]">
+                <div className="font-clinical text-lg font-bold">
                   {pt.actualValue}{' '}
-                  <span className="text-xs font-semibold text-[#C2D3FA]">{pt.unit}</span>
+                  <span className="text-xs font-semibold text-[#4B5563]">{pt.unit}</span>
                 </div>
                 <div
                   className={`text-xs font-bold mt-1 inline-flex items-center justify-center gap-1 ${
-                    isDanger ? 'text-[#FF8FA3]' : 'text-[#6CF0AD]'
+                    isDanger ? 'text-[#991B1B]' : 'text-[#14532D]'
                   }`}
                 >
                   {isDanger ? (
@@ -281,21 +281,21 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
         </div>
       </div>
 
-      {/* Two Column Layout: RPG Pentagon Stat Radar & Risk Multipliers */}
+      {/* Two Column Layout: Star Radar & Relative Risks */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
         {/* Radar Star Chart */}
-        <div className="techo-paper rounded-xl p-5 sm:p-6 flex flex-col items-center justify-between">
+        <div className="techo-paper rounded-3xl p-5 sm:p-6 border border-[#CBD5E1] flex flex-col items-center justify-between">
           <div className="w-full mb-2">
-            <h2 className="font-editorial text-base sm:text-lg font-bold text-[#FFF7DF] flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#6CE4FF] shrink-0" />
-              <span>勇者五角能力星圖</span>
+            <h2 className="font-editorial text-base sm:text-lg font-bold text-[#111827] flex items-center gap-2">
+              <Compass className="w-4 h-4 text-[#166534] shrink-0" />
+              <span>暖心五角特質星圖</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#C2D3FA] mt-0.5">
-              虛線為國健署警戒門檻（50%），線內為安全區；菱形代表超標紅字
+            <p className="text-xs sm:text-sm text-[#4B5563] mt-0.5">
+              虛線為國健署警戒門檻（50%），線內為安全區；菱形標記代表超標紅字
             </p>
           </div>
 
-          <div className="relative w-full max-w-[320px] aspect-square flex items-center justify-center my-1 rounded-lg bg-[#172761] border border-[#4F72DB] p-2">
+          <div className="relative w-full max-w-[320px] aspect-square flex items-center justify-center my-1">
             <svg
               viewBox={`0 0 ${size} ${size}`}
               className="w-full h-full overflow-visible select-none"
@@ -312,19 +312,19 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                     key={level}
                     points={pts}
                     fill="none"
-                    stroke={level === 50 ? '#FF6B8B' : '#5377E0'}
+                    stroke={level === 50 ? '#B91C1C' : '#CBD5E1'}
                     strokeWidth={level === 50 ? '1.8' : '1'}
                     strokeDasharray={level === 50 ? '5 4' : undefined}
-                    opacity={level === 50 ? 0.9 : 0.8}
+                    opacity={level === 50 ? 0.85 : 0.75}
                   />
                 );
               })}
 
               <polygon
                 points={userPoints}
-                fill={result.isDiagnosed ? '#FF6B8B' : '#44F09A'}
-                fillOpacity="0.24"
-                stroke={result.isDiagnosed ? '#FF6B8B' : '#44F09A'}
+                fill={result.isDiagnosed ? '#B91C1C' : '#166534'}
+                fillOpacity="0.16"
+                stroke={result.isDiagnosed ? '#B91C1C' : '#166534'}
                 strokeWidth="2.5"
               />
 
@@ -338,8 +338,8 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                     {isDanger ? (
                       <polygon
                         points={`${x},${y - 6.5} ${x + 6.5},${y} ${x},${y + 6.5} ${x - 6.5},${y}`}
-                        fill="#FF6B8B"
-                        stroke="#172761"
+                        fill="#B91C1C"
+                        stroke="#FFFFFF"
                         strokeWidth="2"
                       />
                     ) : (
@@ -347,8 +347,8 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                         cx={x}
                         cy={y}
                         r="5"
-                        fill="#44F09A"
-                        stroke="#172761"
+                        fill="#166534"
+                        stroke="#FFFFFF"
                         strokeWidth="2"
                       />
                     )}
@@ -357,7 +357,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                       y={labelCoord.y - 6}
                       textAnchor="middle"
                       fontSize="13.5"
-                      className="font-bold fill-[#FFF7DF]"
+                      className="font-bold fill-[#111827]"
                     >
                       {pt.shortAxis}
                     </text>
@@ -367,7 +367,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                       textAnchor="middle"
                       fontSize="12.5"
                       className={`font-clinical font-bold ${
-                        isDanger ? 'fill-[#FF8FA3]' : 'fill-[#6CF0AD]'
+                        isDanger ? 'fill-[#991B1B]' : 'fill-[#14532D]'
                       }`}
                     >
                       {pt.actualValue}
@@ -378,30 +378,30 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
             </svg>
           </div>
 
-          <div className="w-full flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-[#E8F0FF] pt-2.5 border-t border-[#4A6BD4]">
+          <div className="w-full flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-[#374151] pt-2.5 border-t border-[#E2E8F0]">
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#44F09A] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#166534] inline-block" />
               <span>達標指標</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rotate-45 bg-[#FF6B8B] inline-block" />
+              <span className="w-2.5 h-2.5 rotate-45 bg-[#B91C1C] inline-block" />
               <span>超標紅字</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-4 h-0.5 border-t-2 border-dashed border-[#FF6B8B] inline-block" />
+              <span className="w-4 h-0.5 border-t-2 border-dashed border-[#B91C1C] inline-block" />
               <span>國健署警戒線</span>
             </span>
           </div>
         </div>
 
         {/* 2022-2026 Taiwan MOHW Risk Multipliers */}
-        <div className="techo-paper rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div className="techo-paper rounded-3xl p-5 sm:p-6 border border-[#CBD5E1] flex flex-col justify-between">
           <div>
-            <h2 className="font-editorial text-base sm:text-lg font-bold text-[#FFF7DF] mb-1.5 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#FF6B8B] shrink-0" />
+            <h2 className="font-editorial text-base sm:text-lg font-bold text-[#111827] mb-1.5 flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#B91C1C] shrink-0" />
               <span>衛福部國健署：共病風險倍數</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#C2D3FA] mb-4 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#374151] mb-4 leading-relaxed">
               依據國民營養健康調查，若代謝症候群未及早改善，未來罹患重大慢性病之倍率：
             </p>
 
@@ -428,49 +428,52 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                   sub: '動脈硬化斑塊',
                 },
               ].map((risk) => (
-                <div key={risk.title} className="p-3.5 rounded-lg well-inset">
-                  <div className="text-xs sm:text-sm text-[#E8F0FF] font-bold">{risk.title}</div>
+                <div
+                  key={risk.title}
+                  className="p-3.5 rounded-2xl well-inset"
+                >
+                  <div className="text-xs sm:text-sm text-[#374151] font-bold">{risk.title}</div>
                   <div
                     className={`text-2xl sm:text-3xl font-clinical font-bold my-1 ${
-                      result.isDiagnosed ? 'text-[#FF6B8B]' : 'text-[#FFF7DF]'
+                      result.isDiagnosed ? 'text-[#B91C1C]' : 'text-[#111827]'
                     }`}
                   >
                     {risk.val} 倍
                   </div>
-                  <div className="text-xs text-[#C2D3FA]">{risk.sub}</div>
+                  <div className="text-xs text-[#4B5563]">{risk.sub}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#4A6BD4] text-xs sm:text-sm text-[#6CF0AD] font-bold leading-relaxed flex items-start gap-2">
-            <Sprout className="w-4 h-4 shrink-0 mt-0.5 text-[#44F09A]" />
+          <div className="mt-4 pt-3 border-t border-[#E2E8F0] text-xs sm:text-sm text-[#14532D] font-bold leading-relaxed flex items-start gap-2">
+            <Sprout className="w-4 h-4 shrink-0 mt-0.5 text-[#166534]" />
             <span>衛福部鼓勵：只要體重減輕 5% 搭配低鹽少油，超過 50% 可完全脫離紅字！</span>
           </div>
         </div>
       </div>
 
-      {/* Tavern Recovery Bento Meal Swap Rx */}
-      <div className="journal-sheet rounded-xl p-5 sm:p-8 space-y-5">
-        <div className="pb-3.5 border-b-2 border-[#4A6BD4] flex flex-wrap items-start justify-between gap-3">
+      {/* Bento Meal Swap Rx */}
+      <div className="journal-sheet rounded-3xl p-5 sm:p-8 space-y-5">
+        <div className="pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-editorial text-base sm:text-xl font-bold text-[#FFF7DF] flex items-center gap-2">
-                <UtensilsCrossed className="w-5 h-5 text-[#FFD859] shrink-0" />
-                <span>冒險酒館補血便當：一日三餐替換方</span>
+              <h2 className="font-editorial text-base sm:text-xl font-bold text-[#111827] flex items-center gap-2">
+                <UtensilsCrossed className="w-5 h-5 text-[#166534] shrink-0" />
+                <span>日系手帳元氣便當：一日三餐替換方</span>
               </h2>
-              <span className="text-xs font-bold text-[#6CF0AD] bg-[#145941] px-2.5 py-0.5 rounded-sm border border-[#44F09A]">
+              <span className="text-xs font-bold text-[#14532D] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full border border-[#86EFAC]">
                 得舒飲食 DASH 原則
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#E8F0FF] mt-1.5">
-              美味吃飽不挨餓！把外食高鈉地雷換成補血元氣料理，不喜歡這組也可以隨時點下方按鈕換方案
+            <p className="text-xs sm:text-sm text-[#374151] mt-1.5">
+              美味吃飽不挨餓！把外食高鈉地雷換成元氣料理，不喜歡這組也可以隨時點下方按鈕換方案
             </p>
           </div>
           <button
             type="button"
             onClick={handleSwapAllMeals}
-            className="min-h-[42px] px-4 py-2 rounded-md rpg-btn-gold text-xs sm:text-sm font-bold transition-all active:translate-y-0.5 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FCD34D] text-xs sm:text-sm font-bold text-[#92400E] transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5 shrink-0" />
             <span>三餐全部換一組</span>
@@ -481,41 +484,41 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
           {activeMealSwaps.map((item, idx) => (
             <div
               key={`${idx}_${item.swapId}`}
-              className="p-4 rounded-lg well-inset flex flex-col justify-between"
+              className="p-4 rounded-2xl well-inset flex flex-col justify-between"
             >
               <div>
-                <div className="text-sm sm:text-base font-editorial font-bold text-[#FFE599] mb-3 flex items-center justify-between gap-1.5">
+                <div className="text-sm sm:text-base font-editorial font-bold text-[#14532D] mb-3 flex items-center justify-between gap-1.5">
                   <span>{item.meal}</span>
-                  <span className="text-[11px] font-pixel font-bold text-[#C2D3FA] bg-[#29449C] px-2 py-0.5 rounded-sm border border-[#5B7EE6]">
+                  <span className="text-[11px] font-sans font-bold text-[#4B5563] bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#CBD5E1]">
                     0{idx + 1}
                   </span>
                 </div>
                 <div className="space-y-2.5 text-sm leading-relaxed">
-                  <div className="bg-[#5E1A35] p-3 rounded-md text-[#FFD2DA] border border-[#FF6B8B]/65">
-                    <span className="font-bold flex items-center gap-1 text-xs text-[#FF8FA3] mb-1">
+                  <div className="bg-[#FEF2F2] p-3 rounded-xl text-[#991B1B] border border-[#FCA5A5]">
+                    <span className="font-bold flex items-center gap-1 text-xs text-[#991B1B] mb-1">
                       <XCircle className="w-3.5 h-3.5 shrink-0" />
                       <span>少吃地雷</span>
                     </span>
                     {item.avoid}
                   </div>
-                  <div className="bg-[#145941] p-3 rounded-md text-[#D6FDE8] border border-[#44F09A]/65">
-                    <span className="font-bold flex items-center gap-1 text-xs text-[#6CF0AD] mb-1">
+                  <div className="bg-[#DCFCE7] p-3 rounded-xl text-[#14532D] border border-[#86EFAC]">
+                    <span className="font-bold flex items-center gap-1 text-xs text-[#14532D] mb-1">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>補血替換</span>
+                      <span>元氣替換</span>
                     </span>
                     {item.replaceWith}
                   </div>
                 </div>
               </div>
-              <div className="mt-3.5 pt-3 border-t border-[#4A6BD4] space-y-3">
-                <div className="text-xs sm:text-sm text-[#E8F0FF] leading-relaxed flex items-start gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-[#FFD859] shrink-0 mt-1" />
+              <div className="mt-3.5 pt-3 border-t border-[#CBD5E1] space-y-3">
+                <div className="text-xs sm:text-sm text-[#374151] leading-relaxed flex items-start gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-[#B45309] shrink-0 mt-1" />
                   <span>{item.reason}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleSwapSingleMeal(idx)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-md bg-[#2D4AA8] hover:bg-[#3B5FD1] border-2 border-[#44F09A]/75 text-xs sm:text-sm font-bold text-[#6CF0AD] transition-all active:translate-y-0.5 flex items-center justify-center gap-1.5 shadow-[2px_2px_0_#121D4A]"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#DCFCE7]/65 border border-[#86EFAC] text-xs sm:text-sm font-bold text-[#14532D] transition-all active:scale-[0.98] flex items-center justify-center gap-1.5"
                 >
                   <RefreshCw className="w-3.5 h-3.5 shrink-0" />
                   <span>{slotBtnLabels[idx] || '換一個替換方案'}</span>
@@ -527,60 +530,60 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
       </div>
 
       {/* 722 Blood Pressure Stamp Diary */}
-      <div className="techo-paper rounded-xl p-5 sm:p-8 space-y-5">
-        <div className="pb-3.5 border-b-2 border-[#4A6BD4]">
+      <div className="techo-paper rounded-3xl p-5 sm:p-8 border border-[#CBD5E1] space-y-5">
+        <div className="pb-3.5 border-b border-[#E2E8F0]">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-editorial text-base sm:text-xl font-bold text-[#FFF7DF] flex items-center gap-2">
-              <HeartPulse className="w-5 h-5 text-[#FF6B8B] shrink-0" />
-              <span>居家血壓「722 原則」打卡陣</span>
+            <h2 className="font-editorial text-base sm:text-xl font-bold text-[#111827] flex items-center gap-2">
+              <HeartPulse className="w-5 h-5 text-[#B91C1C] shrink-0" />
+              <span>居家血壓「722 原則」打卡簿</span>
             </h2>
-            <span className="text-xs font-bold text-[#FFE599] bg-[#6B4913] px-2.5 py-0.5 rounded-sm border border-[#FFD859]">
+            <span className="text-xs font-bold text-[#92400E] bg-[#FFFBEB] px-2.5 py-0.5 rounded-full border border-[#FCD34D]">
               2022 台灣高血壓指引
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#E8F0FF] mt-1.5">
+          <p className="text-xs sm:text-sm text-[#374151] mt-1.5">
             消除醫院白袍緊張！連續 7 天在家早晚量測，記錄最真實的血管彈性
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-lg well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
-            <div className="text-3xl font-bold font-pixel text-[#44F09A] shrink-0">7</div>
+          <div className="p-4 rounded-2xl well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
+            <div className="text-3xl font-bold font-clinical text-[#166534] shrink-0">7</div>
             <div>
-              <div className="text-sm font-bold text-[#FFF7DF]">連續量測 7 天</div>
-              <div className="text-xs sm:text-sm text-[#C2D3FA] mt-0.5">
+              <div className="text-sm font-bold text-[#111827]">連續量測 7 天</div>
+              <div className="text-xs sm:text-sm text-[#374151] mt-0.5">
                 取得完整一週真實基準線
               </div>
             </div>
           </div>
-          <div className="p-4 rounded-lg well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
-            <div className="text-3xl font-bold font-pixel text-[#FFD859] shrink-0">2</div>
+          <div className="p-4 rounded-2xl well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
+            <div className="text-3xl font-bold font-clinical text-[#B45309] shrink-0">2</div>
             <div>
-              <div className="text-sm font-bold text-[#FFF7DF]">每天早晚 2 回</div>
-              <div className="text-xs sm:text-sm text-[#C2D3FA] mt-0.5">
+              <div className="text-sm font-bold text-[#111827]">每天早晚 2 回</div>
+              <div className="text-xs sm:text-sm text-[#374151] mt-0.5">
                 早晨起床排尿後、夜間睡前
               </div>
             </div>
           </div>
-          <div className="p-4 rounded-lg well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
-            <div className="text-3xl font-bold font-pixel text-[#FF6B8B] shrink-0">2</div>
+          <div className="p-4 rounded-2xl well-inset flex sm:flex-col items-center sm:text-center gap-3 sm:gap-1">
+            <div className="text-3xl font-bold font-clinical text-[#B91C1C] shrink-0">2</div>
             <div>
-              <div className="text-sm font-bold text-[#FFF7DF]">每回量測 2 遍</div>
-              <div className="text-xs sm:text-sm text-[#C2D3FA] mt-0.5">
+              <div className="text-sm font-bold text-[#111827]">每回量測 2 遍</div>
+              <div className="text-xs sm:text-sm text-[#374151] mt-0.5">
                 間隔 1 分鐘量兩次取平均
               </div>
             </div>
           </div>
         </div>
 
-        {/* Interactive Mobile-Friendly Stamp Grid */}
-        <div className="p-4 rounded-lg well-inset">
+        {/* Interactive Mobile-Friendly Paw Stamp Grid */}
+        <div className="p-4 rounded-2xl well-inset">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="text-sm font-bold text-[#FFF7DF]">
-              點擊日期蓋上通關章（已完成{' '}
-              <span className="font-clinical text-[#44F09A]">{completedCount}</span> / 7 天）
+            <span className="text-sm font-bold text-[#111827]">
+              點擊日期蓋上打卡章（已完成{' '}
+              <span className="font-clinical text-[#166534]">{completedCount}</span> / 7 天）
             </span>
-            <span className="text-xs text-[#C2D3FA]">可匯出 MD 檔保存或帶至門診</span>
+            <span className="text-xs text-[#4B5563]">可匯出 MD 檔保存或帶至門診</span>
           </div>
           <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 text-center">
             {weekDays.map((day, i) => {
@@ -591,15 +594,15 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
                   type="button"
                   onClick={() => toggleDay(i)}
                   aria-pressed={stamped}
-                  className={`min-h-[68px] p-2 rounded-md border-2 transition-all active:scale-95 flex flex-col items-center justify-center ${
+                  className={`min-h-[68px] p-2 rounded-2xl border transition-all active:scale-95 flex flex-col items-center justify-center ${
                     stamped
-                      ? 'bg-[#145941] border-[#44F09A] text-[#6CF0AD] shadow-[2px_2px_0_#121D4A]'
-                      : 'bg-[#29449C] border-[#5B7EE6] text-[#E8F0FF] hover:border-[#FFD859]'
+                      ? 'bg-[#DCFCE7] border-[#166534] text-[#14532D] shadow-2xs'
+                      : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#374151] hover:bg-[#FFF9EE]'
                   }`}
                 >
                   <span className="font-bold text-sm">{day}</span>
                   <span className="text-base mt-1 leading-none">
-                    {stamped ? '⚔️' : '○'}
+                    {stamped ? '🐾' : '○'}
                   </span>
                 </button>
               );
@@ -609,15 +612,15 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
       </div>
 
       {/* Action Footer Card */}
-      <div className="p-5 sm:p-6 rounded-xl techo-paper flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-3xl techo-paper border border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="text-sm sm:text-base font-bold text-[#FFF7DF] flex items-center gap-1.5">
-            <Stethoscope className="w-4 h-4 text-[#44F09A] shrink-0" />
+          <div className="text-sm sm:text-base font-bold text-[#111827] flex items-center gap-1.5">
+            <Stethoscope className="w-4 h-4 text-[#166534] shrink-0" />
             <span>
               建議門診諮詢：{prescription.consultationGuide.recommendedDepartments.join('、')}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#E8F0FF] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
             看診請攜帶健檢報告書，並可向基層醫師詢問加入衛福部「代謝症候群防治計畫」生活管理！
           </p>
         </div>
@@ -626,7 +629,7 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
           <button
             type="button"
             onClick={onRetakeQuiz}
-            className="min-h-[48px] px-4 text-sm font-bold text-[#E8F0FF] bg-[#2D4AA8] rounded-md border-2 border-[#6B90F5] hover:bg-[#3B5FD1] active:translate-y-0.5 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+            className="min-h-[48px] px-4 text-sm font-bold text-[#374151] bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] hover:bg-[#E2E8F0] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             <RotateCcw className="w-4 h-4 shrink-0" />
             <span>修改測驗數值</span>
@@ -635,10 +638,10 @@ export const TechoResultView: React.FC<TechoResultViewProps> = ({
           <button
             type="button"
             onClick={onPrintReport}
-            className="min-h-[48px] px-5 text-sm font-bold text-white rpg-btn-emerald rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+            className="min-h-[48px] px-5 text-sm font-bold text-white bg-[#166534] hover:bg-[#14532D] active:scale-[0.98] rounded-2xl transition-all flex items-center justify-center gap-1.5 shadow-[0_6px_16px_-6px_rgba(78,122,46,0.5)] whitespace-nowrap"
           >
             <FileDown className="w-4 h-4 shrink-0" />
-            <span>匯出 MD 冒險處方</span>
+            <span>匯出 MD 生活手帳</span>
           </button>
         </div>
       </div>

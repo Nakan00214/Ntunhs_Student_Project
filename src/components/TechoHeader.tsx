@@ -1,170 +1,260 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  Menu,
+  X,
   FileDown,
   Sparkles,
   Type,
   ShieldCheck,
-  Swords,
-  ScrollText,
+  BookOpen,
+  ClipboardList,
+  PenLine,
+  Award,
+  FileText,
+  HeartPulse,
+  Check,
 } from 'lucide-react';
 
 export type MainSection = 'logbook' | 'analyzer';
 
 interface TechoHeaderProps {
   activeSection: MainSection;
-  onChangeSection: (section: MainSection) => void;
+  activeLogbookTab: 'record' | 'history' | 'rewards';
+  logCount: number;
+  onSelectRecord: () => void;
+  onSelectHistory: () => void;
+  onSelectRewards: () => void;
+  onSelectAnalyzer: () => void;
   seniorMode: boolean;
   onToggleSeniorMode: () => void;
+  onLoadSampleSixDays: () => void;
   onOpenPresets: () => void;
   onOpenGuidelines: () => void;
+  onOpenSpec: () => void;
   onPrintReport: () => void;
 }
 
 export const TechoHeader: React.FC<TechoHeaderProps> = ({
   activeSection,
-  onChangeSection,
+  activeLogbookTab,
+  logCount,
+  onSelectRecord,
+  onSelectHistory,
+  onSelectRewards,
+  onSelectAnalyzer,
   seniorMode,
   onToggleSeniorMode,
+  onLoadSampleSixDays,
   onOpenPresets,
   onOpenGuidelines,
+  onOpenSpec,
   onPrintReport,
 }) => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const runAndClose = (fn: () => void) => {
+    setDrawerOpen(false);
+    fn();
+  };
+
   return (
-    <header className="sticky top-0 z-40 bg-[#20357D]/95 backdrop-blur-md border-b-2 border-[#FFD859]/70 shadow-[0_4px_0_#121D4A] px-3 sm:px-6 py-2.5">
-      <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-5">
-        {/* 100% Original 16-Bit Pixel Shield & Heart Emblem + RPG Guild Brand */}
-        <button
-          type="button"
-          onClick={() => onChangeSection('logbook')}
-          className="flex items-center gap-2 sm:gap-3 text-left group min-h-[42px] min-w-0 shrink"
-        >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-gradient-to-b from-[#3E63D4] to-[#2D4AA8] border-2 border-[#FFD859] shadow-[2px_2px_0_#121D4A] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
-            {/* Original 12x12 pixel-grid shield + glowing emerald heart SVG */}
-            <svg
-              viewBox="0 0 12 12"
-              className="w-6 h-6"
-              shapeRendering="crispEdges"
-              aria-hidden="true"
-            >
-              <rect x="2" y="1" width="8" height="1" fill="#FFD859" />
-              <rect x="1" y="2" width="10" height="5" fill="#3D62D6" />
-              <rect x="2" y="7" width="8" height="2" fill="#3D62D6" />
-              <rect x="3" y="9" width="6" height="1" fill="#3D62D6" />
-              <rect x="5" y="10" width="2" height="1" fill="#FFD859" />
-              {/* Pixel Heart inside Shield */}
-              <rect x="3" y="3" width="2" height="2" fill="#FF6B8B" />
-              <rect x="7" y="3" width="2" height="2" fill="#FF6B8B" />
-              <rect x="3" y="5" width="6" height="2" fill="#FF6B8B" />
-              <rect x="4" y="7" width="4" height="1" fill="#FF6B8B" />
-              <rect x="5" y="8" width="2" height="1" fill="#FF6B8B" />
-              {/* Pixel glint */}
-              <rect x="4" y="4" width="1" height="1" fill="#FFF4D6" />
-            </svg>
-          </div>
-          <div className="min-w-0 overflow-hidden">
-            <div className="font-pixel text-[11px] sm:text-base font-bold tracking-normal sm:tracking-wide text-[#FFF7DF] truncate leading-tight">
-              HealthVibe{' '}
-              <span
-                className={`text-[#FFD859] ${
-                  activeSection === 'analyzer' ? 'hidden sm:inline' : ''
-                }`}
-              >
-                RPG
-              </span>
+    <>
+      <header className="sticky top-0 z-40 bg-white border-b-2 border-[#CBD5E1] px-3 sm:px-6 py-2.5 shadow-2xs">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+          {/* Clean Brand */}
+          <button
+            type="button"
+            onClick={onSelectRecord}
+            className="flex items-center gap-2 text-left min-h-[44px] min-w-0 shrink overflow-hidden"
+          >
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#166534] text-white flex items-center justify-center shrink-0">
+              <HeartPulse className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <p className="text-[11px] font-medium text-[#C2D3FA] hidden md:block leading-tight mt-0.5">
-              16-Bit 勇者血糖血壓冒險日誌 · 國健署基準
-            </p>
-          </div>
-        </button>
-
-        {/* Center Primary Quest Switcher (Desktop & Tablet) */}
-        <nav
-          aria-label="主功能切換"
-          className="hidden md:flex items-center gap-1.5 bg-[#192B69] p-1 rounded-lg border-2 border-[#6185ED] shrink-0"
-        >
-          <button
-            type="button"
-            onClick={() => onChangeSection('logbook')}
-            className={`px-3.5 py-2 text-sm font-bold rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap ${
-              activeSection === 'logbook'
-                ? 'rpg-btn-emerald text-white'
-                : 'text-[#E8F0FF] hover:text-[#FFF7DF] hover:bg-[#3150B5]'
-            }`}
-          >
-            <Swords className="w-4 h-4 shrink-0" />
-            <span>每日血糖血壓本</span>
+            <div className="min-w-0 overflow-hidden">
+              <div className="text-base sm:text-lg font-black text-[#111827] leading-tight truncate">
+                HealthVibe <span className="text-[#166534]">健康本</span>
+              </div>
+              <p className="text-xs font-medium text-[#4B5563] hidden sm:block leading-tight">
+                每日血糖血壓本 · 國健署標準
+              </p>
+            </div>
           </button>
-          <button
-            type="button"
-            onClick={() => onChangeSection('analyzer')}
-            className={`px-3.5 py-2 text-sm font-bold rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap ${
-              activeSection === 'analyzer'
-                ? 'rpg-btn-emerald text-white'
-                : 'text-[#E8F0FF] hover:text-[#FFF7DF] hover:bg-[#3150B5]'
-            }`}
-          >
-            <ScrollText className="w-4 h-4 shrink-0" />
-            <span>健檢紅字解析</span>
-          </button>
-        </nav>
 
-        {/* Right Utility Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {activeSection === 'analyzer' && (
+          {/* Desktop Primary Tabs (3 clean items) */}
+          <nav
+            aria-label="主功能導覽"
+            className="hidden md:flex items-center gap-1.5 bg-[#F1F5F9] p-1 rounded-xl border border-[#CBD5E1]"
+          >
             <button
               type="button"
-              onClick={onOpenPresets}
-              aria-label="載入示範健檢案例"
-              className="min-h-[40px] min-w-[40px] sm:min-h-[42px] sm:px-3 text-xs sm:text-sm font-bold rounded-md rpg-btn-gold transition-all flex items-center justify-center gap-1 whitespace-nowrap"
-              title="載入示範健檢案例"
+              onClick={onSelectRecord}
+              className={`min-h-[42px] px-4 text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                activeSection === 'logbook' && activeLogbookTab === 'record'
+                  ? 'bg-[#166534] text-white'
+                  : 'text-[#1F2937] hover:bg-white'
+              }`}
             >
-              <Sparkles className="w-4 h-4 shrink-0" />
-              <span className="hidden sm:inline">案例</span>
+              <PenLine className="w-4 h-4 shrink-0" />
+              <span>今日打卡</span>
             </button>
-          )}
+            <button
+              type="button"
+              onClick={onSelectHistory}
+              className={`min-h-[42px] px-4 text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                activeSection === 'logbook' && activeLogbookTab !== 'record'
+                  ? 'bg-[#166534] text-white'
+                  : 'text-[#1F2937] hover:bg-white'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 shrink-0" />
+              <span>紀錄本{logCount > 0 ? ` (${logCount})` : ''}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onSelectAnalyzer}
+              className={`min-h-[42px] px-4 text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                activeSection === 'analyzer'
+                  ? 'bg-[#166534] text-white'
+                  : 'text-[#1F2937] hover:bg-white'
+              }`}
+            >
+              <ClipboardList className="w-4 h-4 shrink-0" />
+              <span>紅字解析</span>
+            </button>
+          </nav>
 
-          {/* Senior Font Mode */}
+          {/* Single Clean Hamburger Menu Button */}
           <button
             type="button"
-            onClick={onToggleSeniorMode}
-            title="切換長者大字體模式"
-            aria-label="切換長者大字體模式"
-            aria-pressed={seniorMode}
-            className={`min-h-[40px] sm:min-h-[42px] px-2 sm:px-3 text-xs sm:text-sm font-bold rounded-md border-2 transition-all flex items-center gap-1 whitespace-nowrap shadow-[2px_2px_0_#121D4A] ${
-              seniorMode
-                ? 'bg-[#6B4913] text-[#FFE599] border-[#FFD859]'
-                : 'bg-[#2D4AA8] hover:bg-[#3B5FD1] text-[#E8F0FF] border-[#7095FA]'
-            }`}
+            onClick={() => setDrawerOpen(true)}
+            aria-label="開啟功能選單"
+            aria-expanded={drawerOpen}
+            className="min-h-[46px] px-3.5 rounded-xl bg-[#F8FAF8] hover:bg-[#ECFDF5] border-2 border-[#166534] text-[#166534] font-bold text-sm flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span className="sm:hidden">大字</span>
-            <span className="hidden sm:inline">{seniorMode ? '大字中' : '大字'}</span>
-          </button>
-
-          {/* Guidelines (Desktop) */}
-          <button
-            type="button"
-            onClick={onOpenGuidelines}
-            className="hidden lg:flex min-h-[42px] px-3 text-sm font-bold text-[#E8F0FF] hover:text-[#FFF7DF] bg-[#2D4AA8] hover:bg-[#3B5FD1] rounded-md border-2 border-[#7095FA] shadow-[2px_2px_0_#121D4A] transition-colors items-center gap-1.5 whitespace-nowrap"
-          >
-            <ShieldCheck className="w-4 h-4 text-[#44F09A] shrink-0" />
-            <span>國健署指引</span>
-          </button>
-
-          {/* Export Markdown Scroll */}
-          <button
-            type="button"
-            onClick={onPrintReport}
-            title="匯出 Markdown (.md) 回診卷軸"
-            aria-label="匯出 Markdown 回診報告"
-            className="min-h-[40px] min-w-[40px] sm:min-h-[42px] sm:px-3.5 text-sm font-bold rounded-md rpg-btn-crimson transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
-          >
-            <FileDown className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">匯出 MD</span>
+            <Menu className="w-5 h-5 shrink-0" />
+            <span>選單</span>
           </button>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Slide-Over Hamburger Menu Drawer */}
+      {drawerOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex justify-end"
+          onClick={() => setDrawerOpen(false)}
+        >
+          <aside
+            aria-label="更多功能選單"
+            className="w-full max-w-[320px] bg-white h-full border-l-2 border-[#CBD5E1] shadow-2xl flex flex-col overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b-2 border-[#E2E8F0]">
+              <span className="text-lg font-black text-[#111827]">更多工具與設定</span>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="關閉選單"
+                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#F1F5F9] text-[#111827] flex items-center justify-center"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Menu Items — Big 52px Senior-Friendly Rows */}
+            <div className="p-4 space-y-2.5 flex-1">
+              {/* Extra-Large Font Toggle */}
+              <button
+                type="button"
+                onClick={onToggleSeniorMode}
+                aria-pressed={seniorMode}
+                className={`w-full min-h-[56px] px-4 py-3 rounded-xl border-2 text-left font-bold flex items-center justify-between gap-3 transition-colors ${
+                  seniorMode
+                    ? 'bg-[#DCFCE7] border-[#166534] text-[#14532D]'
+                    : 'bg-[#F8FAF8] border-[#CBD5E1] text-[#111827] hover:bg-[#F1F5F9]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Type className="w-5 h-5 text-[#166534] shrink-0" />
+                  <span>
+                    <span className="block text-base leading-tight">特大字模式</span>
+                    <span className="block text-xs font-medium text-[#4B5563] mt-0.5">
+                      {seniorMode ? '已開啟特大字體' : '目前為舒適大字，點此再放大'}
+                    </span>
+                  </span>
+                </span>
+                {seniorMode && <Check className="w-5 h-5 text-[#166534] shrink-0" />}
+              </button>
+
+              {/* Export Markdown Report */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onPrintReport)}
+                className="w-full min-h-[54px] px-4 py-3 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] border-2 border-[#FCA5A5] text-[#991B1B] font-bold text-base flex items-center gap-3"
+              >
+                <FileDown className="w-5 h-5 shrink-0" />
+                <span>匯出回診報告 (.md)</span>
+              </button>
+
+              {/* Load 6-Day Sample */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onLoadSampleSixDays)}
+                className="w-full min-h-[54px] px-4 py-3 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border-2 border-[#FCD34D] text-[#92400E] font-bold text-base flex items-center gap-3"
+              >
+                <Sparkles className="w-5 h-5 shrink-0" />
+                <span>載入 6 天範例資料</span>
+              </button>
+
+              <div className="my-2 border-t border-[#E2E8F0]" />
+
+              {/* Jump to Badges & Calendar */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onSelectRewards)}
+                className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#F8FAF8] border-2 border-[#E2E8F0] text-[#111827] font-bold text-base flex items-center gap-3"
+              >
+                <Award className="w-5 h-5 text-[#B45309] shrink-0" />
+                <span>集章月曆與徽章</span>
+              </button>
+
+              {/* Analyzer Demo Cases */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onOpenPresets)}
+                className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#F8FAF8] border-2 border-[#E2E8F0] text-[#111827] font-bold text-base flex items-center gap-3"
+              >
+                <ClipboardList className="w-5 h-5 text-[#166534] shrink-0" />
+                <span>健檢示範案例</span>
+              </button>
+
+              {/* Official HPA Guidelines */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onOpenGuidelines)}
+                className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#F8FAF8] border-2 border-[#E2E8F0] text-[#111827] font-bold text-base flex items-center gap-3"
+              >
+                <ShieldCheck className="w-5 h-5 text-[#166534] shrink-0" />
+                <span>衛福部 2022–2026 指引</span>
+              </button>
+
+              {/* Project Spec */}
+              <button
+                type="button"
+                onClick={() => runAndClose(onOpenSpec)}
+                className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#F8FAF8] border-2 border-[#E2E8F0] text-[#111827] font-bold text-base flex items-center gap-3"
+              >
+                <FileText className="w-5 h-5 text-[#4B5563] shrink-0" />
+                <span>專題說明書</span>
+              </button>
+            </div>
+
+            <div className="p-4 border-t border-[#E2E8F0] text-xs text-[#4B5563] leading-relaxed">
+              所有紀錄僅安全保存於本機瀏覽器，僅供自我健康管理與回診參考。
+            </div>
+          </aside>
+        </div>
+      )}
+    </>
   );
 };
