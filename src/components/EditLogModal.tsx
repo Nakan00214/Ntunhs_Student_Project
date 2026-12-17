@@ -108,26 +108,26 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#04060F]/80 backdrop-blur-xs no-print"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#0D1638]/80 backdrop-blur-xs no-print"
       onClick={onClose}
     >
       <div
         className="journal-sheet rounded-t-2xl sm:rounded-xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-10 h-1.5 bg-[#425592] rounded-full mx-auto sm:hidden" />
+        <div className="w-10 h-1.5 bg-[#789CFA] rounded-full mx-auto sm:hidden" />
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-2 pb-2.5 border-b-2 border-[#26325C]">
-          <h2 className="font-editorial text-base sm:text-lg font-bold text-[#F7C352] flex items-center gap-2">
-            <Pencil className="w-4 h-4 text-[#38D98A] shrink-0" />
+        <div className="flex items-center justify-between gap-2 pb-2.5 border-b-2 border-[#4A6BD4]">
+          <h2 className="font-editorial text-base sm:text-lg font-bold text-[#FFD859] flex items-center gap-2">
+            <Pencil className="w-4 h-4 text-[#44F09A] shrink-0" />
             <span>修改過往冒險紀錄</span>
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="關閉修改視窗"
-            className="min-w-[40px] min-h-[40px] -mr-1 rounded-md text-[#93A0C8] hover:text-[#FFF7DF] hover:bg-[#1E2A54] flex items-center justify-center"
+            className="min-w-[40px] min-h-[40px] -mr-1 rounded-md text-[#C2D3FA] hover:text-[#FFF7DF] hover:bg-[#3B5FD1] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
@@ -139,7 +139,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
             <div>
               <label
                 htmlFor="edit-log-date"
-                className="text-xs font-bold text-[#CBD3EC] block mb-1"
+                className="text-xs font-bold text-[#E8F0FF] block mb-1"
               >
                 量測日期
               </label>
@@ -148,13 +148,13 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                 type="date"
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
-                className="w-full min-h-[44px] px-2.5 py-2 text-sm font-clinical font-bold text-[#FFF7DF] bg-[#0A0F21] border-2 border-[#314174] rounded-md focus:outline-none focus:border-[#F7C352]"
+                className="w-full min-h-[44px] px-2.5 py-2 text-sm font-clinical font-bold text-[#FFF7DF] bg-[#1A2C6B] border-2 border-[#5B7EE6] rounded-md focus:outline-none focus:border-[#FFD859]"
               />
             </div>
             <div>
               <label
                 htmlFor="edit-log-time"
-                className="text-xs font-bold text-[#CBD3EC] block mb-1"
+                className="text-xs font-bold text-[#E8F0FF] block mb-1"
               >
                 量測時間
               </label>
@@ -163,14 +163,14 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                 type="time"
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
-                className="w-full min-h-[44px] px-2.5 py-2 text-sm font-clinical font-bold text-[#FFF7DF] bg-[#0A0F21] border-2 border-[#314174] rounded-md focus:outline-none focus:border-[#F7C352]"
+                className="w-full min-h-[44px] px-2.5 py-2 text-sm font-clinical font-bold text-[#FFF7DF] bg-[#1A2C6B] border-2 border-[#5B7EE6] rounded-md focus:outline-none focus:border-[#FFD859]"
               />
             </div>
           </div>
 
           {/* Slot */}
           <div>
-            <div className="text-xs font-bold text-[#CBD3EC] mb-1.5">量測時段</div>
+            <div className="text-xs font-bold text-[#E8F0FF] mb-1.5">量測時段</div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
               {(Object.keys(SLOT_LABELS) as MeasurementSlot[]).map((key, idx) => {
                 const info = SLOT_LABELS[key];
@@ -185,7 +185,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                     } ${
                       active
                         ? 'rpg-btn-emerald text-white'
-                        : 'bg-[#10162E] text-[#CBD3EC] border-[#314174] hover:bg-[#1A244A]'
+                        : 'bg-[#243C8C] text-[#E8F0FF] border-[#5B7EE6] hover:bg-[#3354BD]'
                     }`}
                   >
                     <span>{info.short}</span>
@@ -203,12 +203,12 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                   type="checkbox"
                   checked={recordGlucose}
                   onChange={(e) => setRecordGlucose(e.target.checked)}
-                  className="w-5 h-5 accent-[#38D98A] rounded shrink-0"
+                  className="w-5 h-5 accent-[#44F09A] rounded shrink-0"
                 />
-                <Droplet className="w-4 h-4 text-[#57D6FF] shrink-0" />
+                <Droplet className="w-4 h-4 text-[#6CE4FF] shrink-0" />
                 <span className="text-sm font-bold text-[#FFF7DF]">
                   血糖{' '}
-                  <span className="text-xs font-semibold text-[#93A0C8] whitespace-nowrap">
+                  <span className="text-xs font-semibold text-[#C2D3FA] whitespace-nowrap">
                     (mg/dL)
                   </span>
                 </span>
@@ -217,10 +217,10 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                 <span
                   className={`text-xs font-bold px-2.5 py-0.5 rounded-sm whitespace-nowrap shrink-0 border ${
                     liveGlucoseEval.level === 'danger'
-                      ? 'bg-[#3C1323] text-[#FF8FA3] border-[#FF5C77]'
+                      ? 'bg-[#6B1D3B] text-[#FF8FA3] border-[#FF6B8B]'
                       : liveGlucoseEval.level === 'warning'
-                      ? 'bg-[#3A2910] text-[#FFE08A] border-[#F7C352]'
-                      : 'bg-[#103527] text-[#6CF0AD] border-[#38D98A]'
+                      ? 'bg-[#664512] text-[#FFE08A] border-[#FFD859]'
+                      : 'bg-[#145941] text-[#6CF0AD] border-[#44F09A]'
                   }`}
                 >
                   {liveGlucoseEval.label}
@@ -233,7 +233,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setGlucoseVal((v) => Math.max(40, v - 5))}
-                  className="h-10 rounded-md bg-[#1A244A] border-2 border-[#425592] text-xs font-clinical font-bold text-[#FFF7DF] flex items-center justify-center"
+                  className="h-10 rounded-md bg-[#3354BD] border-2 border-[#789CFA] text-xs font-clinical font-bold text-[#FFF7DF] flex items-center justify-center"
                 >
                   -5
                 </button>
@@ -241,7 +241,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                   type="button"
                   aria-label="減少血糖 1"
                   onClick={() => setGlucoseVal((v) => Math.max(40, v - 1))}
-                  className="h-10 rounded-md bg-[#1A244A] border-2 border-[#425592] text-[#FFF7DF] flex items-center justify-center"
+                  className="h-10 rounded-md bg-[#3354BD] border-2 border-[#789CFA] text-[#FFF7DF] flex items-center justify-center"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -253,20 +253,20 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                   max={600}
                   value={glucoseVal}
                   onChange={(e) => setGlucoseVal(Number(e.target.value) || 0)}
-                  className="w-full min-w-0 h-11 px-1 text-center font-clinical text-xl font-bold text-[#FFE599] bg-[#070B19] border-2 border-[#E4BE64] rounded-md focus:outline-none focus:border-[#38D98A]"
+                  className="w-full min-w-0 h-11 px-1 text-center font-clinical text-xl font-bold text-[#FFE599] bg-[#15255C] border-2 border-[#FFD859] rounded-md focus:outline-none focus:border-[#44F09A]"
                 />
                 <button
                   type="button"
                   aria-label="增加血糖 1"
                   onClick={() => setGlucoseVal((v) => Math.min(600, v + 1))}
-                  className="h-10 rounded-md bg-[#1A244A] border-2 border-[#425592] text-[#FFF7DF] flex items-center justify-center"
+                  className="h-10 rounded-md bg-[#3354BD] border-2 border-[#789CFA] text-[#FFF7DF] flex items-center justify-center"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setGlucoseVal((v) => Math.min(600, v + 5))}
-                  className="h-10 rounded-md bg-[#1A244A] border-2 border-[#425592] text-xs font-clinical font-bold text-[#FFF7DF] flex items-center justify-center"
+                  className="h-10 rounded-md bg-[#3354BD] border-2 border-[#789CFA] text-xs font-clinical font-bold text-[#FFF7DF] flex items-center justify-center"
                 >
                   +5
                 </button>
@@ -282,12 +282,12 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                   type="checkbox"
                   checked={recordBP}
                   onChange={(e) => setRecordBP(e.target.checked)}
-                  className="w-5 h-5 accent-[#38D98A] rounded shrink-0"
+                  className="w-5 h-5 accent-[#44F09A] rounded shrink-0"
                 />
-                <HeartPulse className="w-4 h-4 text-[#FF5C77] shrink-0" />
+                <HeartPulse className="w-4 h-4 text-[#FF6B8B] shrink-0" />
                 <span className="text-sm font-bold text-[#FFF7DF]">
                   血壓與脈搏{' '}
-                  <span className="text-xs font-semibold text-[#93A0C8] whitespace-nowrap">
+                  <span className="text-xs font-semibold text-[#C2D3FA] whitespace-nowrap">
                     (mmHg)
                   </span>
                 </span>
@@ -296,10 +296,10 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                 <span
                   className={`text-xs font-bold px-2.5 py-0.5 rounded-sm whitespace-nowrap shrink-0 border ${
                     liveBPEval.level === 'danger'
-                      ? 'bg-[#3C1323] text-[#FF8FA3] border-[#FF5C77]'
+                      ? 'bg-[#6B1D3B] text-[#FF8FA3] border-[#FF6B8B]'
                       : liveBPEval.level === 'warning'
-                      ? 'bg-[#3A2910] text-[#FFE08A] border-[#F7C352]'
-                      : 'bg-[#103527] text-[#6CF0AD] border-[#38D98A]'
+                      ? 'bg-[#664512] text-[#FFE08A] border-[#FFD859]'
+                      : 'bg-[#145941] text-[#6CF0AD] border-[#44F09A]'
                   }`}
                 >
                   {liveBPEval.label}
@@ -309,12 +309,12 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
 
             {recordBP && (
               <div className="grid grid-cols-3 gap-2">
-                <div className="bg-[#151D3B] p-2 rounded-md border border-[#314174] text-center min-w-0">
+                <div className="bg-[#29449C] p-2 rounded-md border border-[#5B7EE6] text-center min-w-0">
                   <label htmlFor="edit-sbp" className="block mb-1 leading-tight">
                     <span className="text-xs font-bold text-[#FFF7DF] block whitespace-nowrap">
                       收縮壓
                     </span>
-                    <span className="text-[11px] font-medium text-[#93A0C8] block whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-[#C2D3FA] block whitespace-nowrap">
                       高壓
                     </span>
                   </label>
@@ -326,15 +326,15 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                     max={250}
                     value={sbpVal}
                     onChange={(e) => setSbpVal(Number(e.target.value) || 0)}
-                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#FF8FA3] bg-[#070B19] rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF5C77]"
+                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#FF8FA3] bg-[#15255C] rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6B8B]"
                   />
                 </div>
-                <div className="bg-[#151D3B] p-2 rounded-md border border-[#314174] text-center min-w-0">
+                <div className="bg-[#29449C] p-2 rounded-md border border-[#5B7EE6] text-center min-w-0">
                   <label htmlFor="edit-dbp" className="block mb-1 leading-tight">
                     <span className="text-xs font-bold text-[#FFF7DF] block whitespace-nowrap">
                       舒張壓
                     </span>
-                    <span className="text-[11px] font-medium text-[#93A0C8] block whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-[#C2D3FA] block whitespace-nowrap">
                       低壓
                     </span>
                   </label>
@@ -346,15 +346,15 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                     max={160}
                     value={dbpVal}
                     onChange={(e) => setDbpVal(Number(e.target.value) || 0)}
-                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#57D6FF] bg-[#070B19] rounded-md focus:outline-none focus:ring-2 focus:ring-[#57D6FF]"
+                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#6CE4FF] bg-[#15255C] rounded-md focus:outline-none focus:ring-2 focus:ring-[#6CE4FF]"
                   />
                 </div>
-                <div className="bg-[#151D3B] p-2 rounded-md border border-[#314174] text-center min-w-0">
+                <div className="bg-[#29449C] p-2 rounded-md border border-[#5B7EE6] text-center min-w-0">
                   <label htmlFor="edit-pulse" className="block mb-1 leading-tight">
                     <span className="text-xs font-bold text-[#FFF7DF] block whitespace-nowrap">
                       脈搏
                     </span>
-                    <span className="text-[11px] font-medium text-[#93A0C8] block whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-[#C2D3FA] block whitespace-nowrap">
                       次/分
                     </span>
                   </label>
@@ -366,7 +366,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                     max={200}
                     value={pulseVal}
                     onChange={(e) => setPulseVal(Number(e.target.value) || 0)}
-                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#6CF0AD] bg-[#070B19] rounded-md focus:outline-none focus:ring-2 focus:ring-[#38D98A]"
+                    className="w-full min-w-0 min-h-[42px] px-1 text-center font-clinical text-lg font-bold text-[#6CF0AD] bg-[#15255C] rounded-md focus:outline-none focus:ring-2 focus:ring-[#44F09A]"
                   />
                 </div>
               </div>
@@ -375,7 +375,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
 
           {/* Tags & Note */}
           <div className="space-y-2">
-            <div className="text-xs font-bold text-[#CBD3EC]">狀態標籤與備註</div>
+            <div className="text-xs font-bold text-[#E8F0FF]">狀態標籤與備註</div>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_LIFE_TAGS.map((tag) => {
                 const active = selectedTags.includes(tag);
@@ -386,8 +386,8 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
                     onClick={() => toggleTag(tag)}
                     className={`min-h-[36px] px-2.5 py-1 rounded-md border-2 text-xs font-bold transition-all ${
                       active
-                        ? 'bg-[#103527] border-[#38D98A] text-[#6CF0AD]'
-                        : 'bg-[#10162E] border-[#314174] text-[#CBD3EC]'
+                        ? 'bg-[#145941] border-[#44F09A] text-[#6CF0AD]'
+                        : 'bg-[#243C8C] border-[#5B7EE6] text-[#E8F0FF]'
                     }`}
                   >
                     {tag}
@@ -401,12 +401,12 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
               placeholder="補充備註（選填）…"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2 text-sm bg-[#0A0F21] border-2 border-[#314174] rounded-md text-[#FFF7DF] placeholder:text-[#7E8CB8] focus:outline-none focus:border-[#F7C352]"
+              className="w-full min-h-[44px] px-3.5 py-2 text-sm bg-[#1A2C6B] border-2 border-[#5B7EE6] rounded-md text-[#FFF7DF] placeholder:text-[#A8BCF0] focus:outline-none focus:border-[#FFD859]"
             />
           </div>
 
           {error && (
-            <div className="p-3 rounded-md bg-[#3C1323] border border-[#FF5C77] text-xs font-bold text-[#FF9FB0]">
+            <div className="p-3 rounded-md bg-[#6B1D3B] border border-[#FF6B8B] text-xs font-bold text-[#FF9FB0]">
               {error}
             </div>
           )}
@@ -423,7 +423,7 @@ export const EditLogModal: React.FC<EditLogModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-full min-h-[46px] px-5 py-2.5 text-sm sm:text-base font-bold text-[#CBD3EC] bg-[#162044] hover:bg-[#1E2C59] border-2 border-[#3B4E85] rounded-md"
+              className="w-full min-h-[46px] px-5 py-2.5 text-sm sm:text-base font-bold text-[#E8F0FF] bg-[#2D4AA8] hover:bg-[#3B5FD1] border-2 border-[#6B90F5] rounded-md"
             >
               取消
             </button>

@@ -347,14 +347,14 @@ export default function App() {
       <main>
         {/* Mobile Primary Switcher (Daily Logbook vs Health Checkup Analyzer) */}
         <div className="md:hidden max-w-3xl mx-auto px-3 pt-3.5">
-          <div className="grid grid-cols-2 gap-1.5 bg-[#090D1C] p-1.5 rounded-lg border-2 border-[#354578] shadow-[3px_3px_0_#05070F]">
+          <div className="grid grid-cols-2 gap-1.5 bg-[#192B69] p-1.5 rounded-lg border-2 border-[#6185ED] shadow-[3px_3px_0_#121D4A]">
             <button
               type="button"
               onClick={() => setActiveSection('logbook')}
               className={`min-h-[44px] px-2.5 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeSection === 'logbook'
                   ? 'rpg-btn-emerald text-white'
-                  : 'text-[#CBD3EC] hover:bg-[#192242]'
+                  : 'text-[#E8F0FF] hover:bg-[#3150B5]'
               }`}
             >
               <BookHeart className="w-4 h-4 shrink-0" />
@@ -366,7 +366,7 @@ export default function App() {
               className={`min-h-[44px] px-2.5 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeSection === 'analyzer'
                   ? 'rpg-btn-emerald text-white'
-                  : 'text-[#CBD3EC] hover:bg-[#192242]'
+                  : 'text-[#E8F0FF] hover:bg-[#3150B5]'
               }`}
             >
               <ClipboardList className="w-4 h-4 shrink-0" />
@@ -397,14 +397,14 @@ export default function App() {
           <div>
             {/* Analyzer sub-switcher between Quiz Cards and Diagnosis Result */}
             <div className="max-w-2xl mx-auto px-3 sm:px-4 pt-4">
-              <div className="grid grid-cols-2 gap-1.5 bg-[#090D1C] p-1.5 rounded-lg border-2 border-[#354578] shadow-[3px_3px_0_#05070F]">
+              <div className="grid grid-cols-2 gap-1.5 bg-[#192B69] p-1.5 rounded-lg border-2 border-[#6185ED] shadow-[3px_3px_0_#121D4A]">
                 <button
                   type="button"
                   onClick={() => setIsResultView(false)}
                   className={`min-h-[44px] px-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     !isResultView
                       ? 'rpg-btn-gold'
-                      : 'text-[#CBD3EC] hover:bg-[#192242]'
+                      : 'text-[#E8F0FF] hover:bg-[#3150B5]'
                   }`}
                 >
                   <Bookmark className="w-4 h-4 shrink-0" />
@@ -416,7 +416,7 @@ export default function App() {
                   className={`min-h-[44px] px-3 text-sm font-bold rounded-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     isResultView
                       ? 'rpg-btn-gold'
-                      : 'text-[#CBD3EC] hover:bg-[#192242]'
+                      : 'text-[#E8F0FF] hover:bg-[#3150B5]'
                   }`}
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
@@ -457,25 +457,25 @@ export default function App() {
         )}
 
         {/* Quiet 16-Bit Tavern Footer */}
-        <footer className="mt-14 border-t-2 border-[#2A3764] bg-[#0D1226]/90 py-8 px-4 text-center text-xs sm:text-sm text-[#93A0C8] space-y-3">
+        <footer className="mt-14 border-t-2 border-[#4F72DB] bg-[#20357D]/90 py-8 px-4 text-center text-xs sm:text-sm text-[#C2D3FA] space-y-3">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold text-[#FFF7DF]">
-            <span className="font-pixel text-[#F7C352] tracking-wide">HealthVibe RPG 公會</span>
+            <span className="font-pixel text-[#FFD859] tracking-wide">HealthVibe RPG 公會</span>
             <button
               type="button"
               onClick={() => setIsGuidelinesOpen(true)}
-              className="text-[#57D6FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
+              className="text-[#6CE4FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
             >
               衛福部 2022–2026 指引
             </button>
             <button
               type="button"
               onClick={() => setIsSpecOpen(true)}
-              className="text-[#57D6FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
+              className="text-[#6CE4FF] hover:text-[#9BE8FF] underline underline-offset-4 py-1"
             >
               專題說明書
             </button>
           </div>
-          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#93A0C8]">
+          <p className="max-w-xl mx-auto text-xs leading-relaxed text-[#C2D3FA]">
             依據衛生福利部國民健康署《代謝症候群防治計畫照護手冊》、2022 台灣高血壓治療指引及國民營養健康調查研發。
             所有紀錄安全保存於本機瀏覽器（可隨時匯出備份檔），僅供自我健康管理與回診參考，醫療診斷請依專科醫師指示。
           </p>

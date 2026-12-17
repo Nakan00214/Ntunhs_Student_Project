@@ -106,7 +106,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#04060F]/80 backdrop-blur-xs no-print overflow-hidden"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#0D1638]/80 backdrop-blur-xs no-print overflow-hidden"
           onClick={onClose}
         >
           {/* Starlight Celebration Sparks Layer */}
@@ -142,41 +142,41 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
             className="relative z-10 journal-sheet rounded-t-2xl sm:rounded-xl max-w-lg w-full p-5 sm:p-7 max-h-[90vh] overflow-y-auto"
           >
             {/* Mobile Drag Handle */}
-            <div className="w-10 h-1.5 bg-[#425592] rounded-full mx-auto mb-3 sm:hidden" />
+            <div className="w-10 h-1.5 bg-[#789CFA] rounded-full mx-auto mb-3 sm:hidden" />
 
             {/* Close button */}
             <button
               type="button"
               onClick={onClose}
               aria-label="關閉慶祝視窗"
-              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-md text-[#93A0C8] hover:text-[#FFF7DF] hover:bg-[#1E2A54] flex items-center justify-center"
+              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-md text-[#C2D3FA] hover:text-[#FFF7DF] hover:bg-[#3B5FD1] flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* QUEST CLEARED + LEVEL UP Stamp */}
             <div className="text-center pt-1 pb-3">
-              <div className="font-pixel text-xs text-[#38D98A] tracking-widest mb-1.5">
+              <div className="font-pixel text-xs text-[#44F09A] tracking-widest mb-1.5">
                 ★ QUEST CLEARED · +EXP ★
               </div>
               <motion.div
                 initial={{ scale: 2.0, opacity: 0, rotate: -12 }}
                 animate={{ scale: 1, opacity: 1, rotate: -1 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 18, delay: 0.08 }}
-                className="kawaii-stamp inline-flex px-5 py-1.5 text-sm sm:text-base border-[#F7C352] text-[#FFE599] bg-[#3B2D13] mb-2.5"
+                className="kawaii-stamp inline-flex px-5 py-1.5 text-sm sm:text-base border-[#FFD859] text-[#FFE599] bg-[#6B4913] mb-2.5"
               >
                 今日委託完成・印章蓋好囉！
               </motion.div>
 
-              <div className="flex items-center justify-center gap-2 text-sm sm:text-base font-bold text-[#F7C352]">
+              <div className="flex items-center justify-center gap-2 text-sm sm:text-base font-bold text-[#FFD859]">
                 <span className="inline-flex items-center gap-1">
                   <Flame className="w-4 h-4 text-[#FF8C42] shrink-0" />
                   <span>
                     連續冒險第 <span className="font-clinical">{currentStreak}</span> 天
                   </span>
                 </span>
-                <span className="text-[#425592]">·</span>
-                <span className="text-[#CBD3EC]">{SLOT_LABELS[entry.slot].label}</span>
+                <span className="text-[#789CFA]">·</span>
+                <span className="text-[#E8F0FF]">{SLOT_LABELS[entry.slot].label}</span>
               </div>
             </div>
 
@@ -186,24 +186,24 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="mb-4 p-4 rounded-lg bg-[#2A2212] border-2 border-[#F7C352] space-y-2"
+                className="mb-4 p-4 rounded-lg bg-[#593E12] border-2 border-[#FFD859] space-y-2"
               >
                 <div className="text-sm font-bold text-[#FFE599] flex items-center gap-1.5">
-                  <Award className="w-4 h-4 shrink-0 text-[#F7C352]" />
+                  <Award className="w-4 h-4 shrink-0 text-[#FFD859]" />
                   <span>恭喜解鎖全新公會勳章！</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {newlyUnlockedBadges.map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#131932] border border-[#F7C352]"
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#263F91] border border-[#FFD859]"
                     >
                       <span className="text-xl">{b.emoji}</span>
                       <div>
                         <div className="text-sm font-bold text-[#FFF7DF] leading-tight">
                           {b.title}
                         </div>
-                        <div className="text-xs text-[#93A0C8]">{b.criteriaText}</div>
+                        <div className="text-xs text-[#C2D3FA]">{b.criteriaText}</div>
                       </div>
                     </div>
                   ))}
@@ -219,16 +219,16 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                     entry.systolicBP === undefined ? 'col-span-2' : ''
                   } ${
                     glucoseEval.level === 'danger'
-                      ? 'bg-[#2C1120] border-[#FF5C77]'
+                      ? 'bg-[#5E1A35] border-[#FF6B8B]'
                       : glucoseEval.level === 'warning'
-                      ? 'bg-[#2E220D] border-[#F7C352]'
-                      : 'bg-[#103527] border-[#38D98A]'
+                      ? 'bg-[#5E4112] border-[#FFD859]'
+                      : 'bg-[#145941] border-[#44F09A]'
                   }`}
                 >
-                  <div className="text-xs font-bold text-[#CBD3EC]">本次血糖</div>
+                  <div className="text-xs font-bold text-[#E8F0FF]">本次血糖</div>
                   <div className="font-clinical text-2xl font-bold text-[#FFF7DF] my-0.5">
                     {entry.glucose}{' '}
-                    <span className="text-xs font-semibold text-[#93A0C8]">mg/dL</span>
+                    <span className="text-xs font-semibold text-[#C2D3FA]">mg/dL</span>
                   </div>
                   <div className="text-xs font-bold text-[#FFE599]">{glucoseEval.label}</div>
                 </div>
@@ -240,13 +240,13 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                     entry.glucose === undefined ? 'col-span-2' : ''
                   } ${
                     bpEval.level === 'danger'
-                      ? 'bg-[#2C1120] border-[#FF5C77]'
+                      ? 'bg-[#5E1A35] border-[#FF6B8B]'
                       : bpEval.level === 'warning'
-                      ? 'bg-[#2E220D] border-[#F7C352]'
-                      : 'bg-[#103527] border-[#38D98A]'
+                      ? 'bg-[#5E4112] border-[#FFD859]'
+                      : 'bg-[#145941] border-[#44F09A]'
                   }`}
                 >
-                  <div className="text-xs font-bold text-[#CBD3EC]">本次血壓</div>
+                  <div className="text-xs font-bold text-[#E8F0FF]">本次血壓</div>
                   <div className="font-clinical text-2xl font-bold text-[#FFF7DF] my-0.5">
                     {entry.systolicBP}/{entry.diastolicBP}
                   </div>
@@ -270,7 +270,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
             </motion.div>
 
             {/* Personalized AI Encouragement Section */}
-            <div className="mt-4 pt-4 border-t-2 border-[#26325C]">
+            <div className="mt-4 pt-4 border-t-2 border-[#4A6BD4]">
               {!aiText && !aiLoading && (
                 <button
                   type="button"
@@ -283,14 +283,14 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
               )}
 
               {aiLoading && (
-                <div className="p-4 rounded-lg bg-[#2A2212] border border-[#F7C352] flex items-center justify-center gap-2.5 text-sm font-bold text-[#FFE599]">
+                <div className="p-4 rounded-lg bg-[#593E12] border border-[#FFD859] flex items-center justify-center gap-2.5 text-sm font-bold text-[#FFE599]">
                   <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
                   <span>柴犬公會醫師正在手寫冒險卷軸中…</span>
                 </div>
               )}
 
               {aiError && (
-                <div className="mt-2 p-3.5 rounded-lg bg-[#3C1323] border border-[#FF5C77] text-xs sm:text-sm text-[#FFA6B5] flex items-start gap-2">
+                <div className="mt-2 p-3.5 rounded-lg bg-[#6B1D3B] border border-[#FF6B8B] text-xs sm:text-sm text-[#FFA6B5] flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <div>{aiError}</div>
@@ -309,7 +309,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-lg bg-[#103527] border-2 border-[#38D98A] space-y-1.5"
+                  className="p-4 rounded-lg bg-[#145941] border-2 border-[#44F09A] space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[#6CF0AD] flex items-center gap-1">
@@ -347,7 +347,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
                 onClick={onClose}
                 className={`w-full min-h-[48px] px-5 py-3 text-base font-bold rounded-md transition-all active:translate-y-0.5 ${
                   onViewLogbook
-                    ? 'text-[#CBD3EC] bg-[#162044] hover:bg-[#1E2C59] border-2 border-[#3B4E85]'
+                    ? 'text-[#E8F0FF] bg-[#2D4AA8] hover:bg-[#3B5FD1] border-2 border-[#6B90F5]'
                     : 'text-white rpg-btn-emerald'
                 }`}
               >

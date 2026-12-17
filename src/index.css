@@ -2,33 +2,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Starlight Tavern 16-Bit RPG — 100% Original Dark Pixel Design Tokens */
-  --rpg-canvas: #0B0F1F;
-  --rpg-window-top: #192140;
-  --rpg-window-bottom: #111730;
-  --rpg-well: #0D1226;
-  --rpg-slot: #1E284D;
+  /* Bright & Lively 16-Bit Royal Adventure Guild — 100% Original Pixel Design Tokens */
+  --rpg-canvas: #22367A;
+  --rpg-window-top: #314DA6;
+  --rpg-window-bottom: #253C87;
+  --rpg-well: #1D3173;
+  --rpg-slot: #2C4699;
 
-  --ink-primary: #F8F3E6;
-  --ink-secondary: #CBD3EC;
-  --ink-muted: #93A0C8;
+  --ink-primary: #FFFDF5;
+  --ink-secondary: #E6EEFF;
+  --ink-muted: #B8C9F2;
 
-  --border-gold: #E4BE64;
-  --border-slate: #354578;
-  --border-deep: #060812;
+  --border-gold: #FFD859;
+  --border-slate: #6F93F5;
+  --border-deep: #132052;
 
-  --rpg-emerald: #38D98A;
-  --rpg-emerald-bg: #18794B;
-  --rpg-emerald-hover: #1E945C;
+  --rpg-emerald: #44F09A;
+  --rpg-emerald-bg: #1CA866;
+  --rpg-emerald-hover: #24C478;
 
-  --rpg-gold: #F7C352;
-  --rpg-amber: #F59E2D;
-  --rpg-crimson: #FF5C77;
-  --rpg-crimson-bg: #B42744;
-  --rpg-cyan: #57D6FF;
+  --rpg-gold: #FFD859;
+  --rpg-amber: #FFAE33;
+  --rpg-crimson: #FF6B8B;
+  --rpg-crimson-bg: #E0335B;
+  --rpg-cyan: #6CE4FF;
 
-  --shadow-pixel: 4px 4px 0px #05070F;
-  --shadow-pixel-sm: 2px 2px 0px #05070F;
+  --shadow-pixel: 4px 4px 0px #121D4A;
+  --shadow-pixel-sm: 2px 2px 0px #121D4A;
 }
 
 @layer base {
@@ -51,13 +51,14 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--rpg-canvas);
     background-image:
-      radial-gradient(circle at 14% 8%, rgba(247, 195, 82, 0.12) 0%, transparent 38%),
-      radial-gradient(circle at 86% 12%, rgba(87, 214, 255, 0.11) 0%, transparent 36%),
-      radial-gradient(rgba(255, 244, 214, 0.12) 1px, transparent 1px),
-      linear-gradient(rgba(49, 64, 114, 0.18) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(49, 64, 114, 0.18) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 64px 64px, 24px 24px, 24px 24px;
-    background-position: 0 0, 0 0, 12px 18px, 0 0, 0 0;
+      radial-gradient(circle at 12% 6%, rgba(255, 216, 89, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 88% 10%, rgba(108, 228, 255, 0.26) 0%, transparent 40%),
+      radial-gradient(circle at 52% 96%, rgba(255, 118, 168, 0.18) 0%, transparent 44%),
+      radial-gradient(rgba(255, 248, 220, 0.22) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(130, 165, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(130, 165, 255, 0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 24px 24px, 24px 24px;
+    background-position: 0 0, 0 0, 0 0, 12px 18px, 0 0, 0 0;
     background-attachment: fixed;
     color: var(--ink-primary);
     line-height: 1.6;
@@ -107,45 +108,45 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Classic 16-Bit JRPG Dialogue Window Frame */
+/* Classic Bright 16-Bit JRPG Royal-Blue Dialogue Window Frame */
 .techo-paper {
   background: linear-gradient(180deg, var(--rpg-window-top) 0%, var(--rpg-window-bottom) 100%);
   border: 2px solid var(--border-slate);
   box-shadow:
-    inset 0 0 0 2px #0B1022,
-    inset 0 2px 0 2px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 2px #192961,
+    inset 0 2px 0 2px rgba(255, 255, 255, 0.14),
     var(--shadow-pixel);
 }
 
-/* Featured Gold-Bezel RPG Guild Window */
+/* Featured Sunny-Gold Bezel RPG Guild Window */
 .journal-sheet {
   position: relative;
-  background: linear-gradient(180deg, #1C254A 0%, #121833 100%);
+  background: linear-gradient(180deg, #3A57BA 0%, #274094 100%);
   border: 2px solid var(--border-gold);
   box-shadow:
-    inset 0 0 0 2px #090D1C,
-    inset 0 0 0 4px rgba(228, 190, 100, 0.25),
+    inset 0 0 0 2px #1A2B66,
+    inset 0 0 0 4px rgba(255, 216, 89, 0.32),
     var(--shadow-pixel);
 }
 
-/* Recessed Pixel Inventory / Measurement Slot */
+/* Recessed Bright Cobalt Measurement Slot */
 .well-inset {
   background-color: var(--rpg-well);
-  border: 2px solid #2C3B6B;
+  border: 2px solid #5677D6;
   box-shadow:
-    inset 0 2px 0 rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(87, 214, 255, 0.08);
+    inset 0 2px 0 rgba(12, 20, 56, 0.35),
+    inset 0 0 0 1px rgba(108, 228, 255, 0.14);
 }
 
-/* 16-Bit Hero Level Shield Crest */
+/* Bright 16-Bit Hero Level Shield Crest */
 .hanko-seal {
   position: relative;
-  background: linear-gradient(180deg, #2D2315 0%, #1B140C 100%);
-  border: 2px solid var(--rpg-gold);
+  background: linear-gradient(180deg, #FFB830 0%, #E08200 100%);
+  border: 2px solid #FFF2B2;
   box-shadow:
-    inset 0 0 0 2px #0D0A06,
-    0 0 16px -3px rgba(247, 195, 82, 0.45),
-    3px 3px 0px #05070F;
+    inset 0 0 0 2px #9E5600,
+    0 0 18px -2px rgba(255, 216, 89, 0.65),
+    3px 3px 0px #121D4A;
 }
 
 /* 16-Bit Pixel Quest Stamp / Achievement Ribbon */
@@ -160,56 +161,71 @@
   font-family: 'DotGothic16', 'Silkscreen', 'Noto Sans TC', sans-serif;
   font-weight: 700;
   box-shadow:
-    inset 0 0 0 2px rgba(10, 14, 30, 0.7),
-    3px 3px 0px #05070F;
+    inset 0 0 0 2px rgba(18, 29, 74, 0.35),
+    3px 3px 0px #121D4A;
 }
 
-/* Tactile 16-Bit Beveled Pixel Buttons */
+/* Tactile 16-Bit Vibrant Beveled Pixel Buttons */
 .rpg-btn-emerald {
-  background: linear-gradient(180deg, #229B61 0%, #177246 100%);
-  border: 2px solid #6CF0AD;
+  background: linear-gradient(180deg, #2CE089 0%, #17A863 100%);
+  border: 2px solid #A8FFD3;
+  color: #FFFFFF;
+  text-shadow: 0 1px 0 rgba(10, 62, 37, 0.55);
   box-shadow:
-    inset 0 -3px 0 #0E4D2E,
-    3px 3px 0px #05070F;
+    inset 0 -3px 0 #0F7545,
+    3px 3px 0px #121D4A;
 }
 .rpg-btn-emerald:hover {
-  background: linear-gradient(180deg, #28B16F 0%, #1C8552 100%);
+  background: linear-gradient(180deg, #3AEB95 0%, #1DBB70 100%);
 }
 .rpg-btn-emerald:active {
   transform: translate(2px, 2px);
   box-shadow:
-    inset 0 -1px 0 #0E4D2E,
-    1px 1px 0px #05070F;
+    inset 0 -1px 0 #0F7545,
+    1px 1px 0px #121D4A;
 }
 
 .rpg-btn-gold {
-  background: linear-gradient(180deg, #3B2D13 0%, #271D0B 100%);
-  border: 2px solid #F7C352;
-  color: #FFE599;
+  background: linear-gradient(180deg, #FFD34D 0%, #F09C14 100%);
+  border: 2px solid #FFF5BF;
+  color: #2B1702;
   box-shadow:
-    inset 0 -2px 0 #140E05,
-    2px 2px 0px #05070F;
+    inset 0 -3px 0 #B86D00,
+    2px 2px 0px #121D4A;
 }
 .rpg-btn-gold:hover {
-  background: linear-gradient(180deg, #4B3918 0%, #332610 100%);
+  background: linear-gradient(180deg, #FFDF73 0%, #FFA924 100%);
+}
+.rpg-btn-gold:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset 0 -1px 0 #B86D00,
+    1px 1px 0px #121D4A;
 }
 
 .rpg-btn-crimson {
-  background: linear-gradient(180deg, #CE3050 0%, #9E1F3A 100%);
-  border: 2px solid #FF8FA3;
+  background: linear-gradient(180deg, #FF5983 0%, #DE2858 100%);
+  border: 2px solid #FFC2D1;
   color: #FFFFFF;
+  text-shadow: 0 1px 0 rgba(110, 14, 41, 0.5);
   box-shadow:
-    inset 0 -2px 0 #631123,
-    2px 2px 0px #05070F;
+    inset 0 -3px 0 #9E1439,
+    2px 2px 0px #121D4A;
 }
 .rpg-btn-crimson:hover {
-  background: linear-gradient(180deg, #E03A5C 0%, #B22543 100%);
+  background: linear-gradient(180deg, #FF6E93 0%, #ED3465 100%);
+}
+.rpg-btn-crimson:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset 0 -1px 0 #9E1439,
+    1px 1px 0px #121D4A;
 }
 
 /* Blinking Classic RPG Selection Cursor */
 @keyframes rpg-blink {
   0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.25; }
+  50%, 100% { opacity: 0.3; }
 }
 .rpg-cursor {
   animation: rpg-blink 1.1s steps(2, start) infinite;
@@ -217,45 +233,45 @@
 
 /* Segmented Pixel Health / MP / EXP Bar Fills (layered gradient + pixel ticks) */
 .rpg-bar-mp {
-  background-color: #38BDF8;
+  background-color: #4AD8FF;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
       transparent 10px,
-      rgba(6, 9, 20, 0.42) 10px,
-      rgba(6, 9, 20, 0.42) 12px
+      rgba(18, 29, 74, 0.35) 10px,
+      rgba(18, 29, 74, 0.35) 12px
     ),
-    linear-gradient(90deg, #0EA5E9 0%, #57D6FF 100%);
-  box-shadow: 0 0 10px rgba(87, 214, 255, 0.55);
+    linear-gradient(90deg, #1CB8FF 0%, #7CEBFF 100%);
+  box-shadow: 0 0 12px rgba(108, 228, 255, 0.65);
 }
 
 .rpg-bar-hp {
-  background-color: #FF5C77;
+  background-color: #FF6B8B;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
       transparent 10px,
-      rgba(6, 9, 20, 0.42) 10px,
-      rgba(6, 9, 20, 0.42) 12px
+      rgba(18, 29, 74, 0.35) 10px,
+      rgba(18, 29, 74, 0.35) 12px
     ),
-    linear-gradient(90deg, #E11D48 0%, #FF7A91 100%);
-  box-shadow: 0 0 10px rgba(255, 92, 119, 0.55);
+    linear-gradient(90deg, #FF3B6B 0%, #FF8FA8 100%);
+  box-shadow: 0 0 12px rgba(255, 107, 139, 0.65);
 }
 
 .rpg-bar-exp {
-  background-color: #38D98A;
+  background-color: #44F09A;
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0px,
       transparent 12px,
-      rgba(6, 9, 20, 0.4) 12px,
-      rgba(6, 9, 20, 0.4) 14px
+      rgba(18, 29, 74, 0.32) 12px,
+      rgba(18, 29, 74, 0.32) 14px
     ),
-    linear-gradient(90deg, #1E9E60 0%, #38D98A 65%, #F7C352 100%);
-  box-shadow: 0 0 12px rgba(56, 217, 138, 0.55);
+    linear-gradient(90deg, #27D67F 0%, #5BF7A8 58%, #FFE066 100%);
+  box-shadow: 0 0 14px rgba(68, 240, 154, 0.65);
 }
 
 /* Touch-friendly 16-Bit Pixel Range Slider */
@@ -276,8 +292,8 @@ input[type='range'].kawaii-slider:focus {
 input[type='range'].kawaii-slider::-webkit-slider-runnable-track {
   height: 12px;
   border-radius: 4px;
-  background: #0A0F21;
-  border: 2px solid #354578;
+  background: #172861;
+  border: 2px solid #6F93F5;
 }
 
 input[type='range'].kawaii-slider::-webkit-slider-thumb {
@@ -286,32 +302,32 @@ input[type='range'].kawaii-slider::-webkit-slider-thumb {
   width: 26px;
   height: 26px;
   border-radius: 4px;
-  background: #F7C352;
-  border: 2px solid #FFF7DF;
-  box-shadow: 2px 2px 0 #05070F;
+  background: #FFD859;
+  border: 2px solid #FFFDF5;
+  box-shadow: 2px 2px 0 #121D4A;
   margin-top: -9px;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type='range'].kawaii-slider:active::-webkit-slider-thumb {
   transform: scale(1.12);
-  background: #38D98A;
+  background: #44F09A;
 }
 
 input[type='range'].kawaii-slider::-moz-range-track {
   height: 12px;
   border-radius: 4px;
-  background: #0A0F21;
-  border: 2px solid #354578;
+  background: #172861;
+  border: 2px solid #6F93F5;
 }
 
 input[type='range'].kawaii-slider::-moz-range-thumb {
   width: 26px;
   height: 26px;
   border-radius: 4px;
-  background: #F7C352;
-  border: 2px solid #FFF7DF;
-  box-shadow: 2px 2px 0 #05070F;
+  background: #FFD859;
+  border: 2px solid #FFFDF5;
+  box-shadow: 2px 2px 0 #121D4A;
 }
 
 /* Respect prefers-reduced-motion per WCAG */
